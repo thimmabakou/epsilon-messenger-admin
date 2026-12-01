@@ -442,6 +442,7 @@ export const HELP_SHEETS = [
       "Elle peut se tromper : en cas de doute, demander un conseiller.",
     ],
     problems: [
+      { q: "« Le bouton rond Epsilon IA a disparu. »", a: "Il ne disparaît plus : il reste affiché même sans connexion (il répond dès que la connexion revient) et revient tout seul après un incident. Il est seulement caché à l'intérieur d'une discussion ouverte : revenir à la liste des discussions. S'il avait été déplacé, il est ramené dans l'écran. Sur ordinateur, Epsilon IA est aussi dans le menu de gauche (icône rose « ε » avec « IA »). Toujours rien : fermer complètement Epsilon et le rouvrir, et vérifier que l'application est à jour. On peut aussi écrire dans la discussion épinglée « Service client Epsilon »." },
       { q: "« L'IA ne m'a pas compris. »", a: "Reformuler la question en une phrase simple, ou toucher « 👤 Parler à un conseiller »." },
       { q: "« Epsilon IA a mal compris mon vocal. »", a: "Regarder le texte entendu sous le vocal (site administrateur). Conseiller à la personne de parler plus lentement, près du téléphone, dans un endroit calme, ou d'écrire sa question." },
       { q: "« Epsilon IA n'a pas répondu à mon vocal. »", a: "Le vocal dépasse 2 minutes, ou un conseiller s'occupe déjà de la discussion : l'équipe l'écoute et répond. La version de l'application doit aussi être à jour." },
@@ -1220,6 +1221,90 @@ export const HELP_SHEETS = [
       "Message « Installez d'abord les fichiers SQL 124 à 128 » : un des fichiers n'a pas encore été exécuté dans Supabase.",
       "Une classe qui a encore des élèves ne peut pas être supprimée : changer d'abord ces élèves de classe.",
       "Empreinte digitale : le capteur d'un téléphone ne peut pas reconnaître les élèves (Android le réserve au propriétaire). D'où la carte QR ; un lecteur d'empreinte USB pourra s'ajouter plus tard.",
+    ],
+  },
+  // ───────────────────────────── RESSOURCES HUMAINES ─────────────────────────────
+  {
+    id: "ressources-humaines",
+    icon: "🪪",
+    title: "Ressources humaines : inscription, affectation (service et section), licenciement",
+    who: "Entreprises sur Epsilon Business : DRH, chef du personnel (SAP), agents RH, DG ; comptables (Paie)",
+    intro:
+      "Tout le personnel se gère dans l'onglet « 🪪 Ressources humaines » d'Epsilon Business, sans aller d'un écran à l'autre. Il a 4 onglets : Inscription, Affectation, Services et sections, Licenciement. Le chef du personnel (SAP) inscrit et propose ; le DRH valide et décide (sans DRH en poste : le DGA ou le DG ; le SAP seulement si le DRH lui a délégué ce pouvoir).",
+    steps: [
+      { t: "Créer les sections de chaque service", d: "Ressources humaines → « 🧩 Services et sections ». Les services viennent de l'organigramme et de l'accord d'établissement. Pour chaque service, écrire une section (ex. service Carrière → section Concasseur) et toucher « ＋ Ajouter », selon les besoins exprimés par le chef de service. Le ✕ à côté d'une section la retire (les travailleurs déjà affectés gardent leur fiche ; les réaffecter ensuite)." },
+      { t: "Inscrire un travailleur recruté", d: "Ressources humaines → « 🪪 Inscription » → « ＋ Inscrire un travailleur recruté ». Remplir la fiche (nom, prénoms, naissance, situation, domicile, diplôme…), choisir le SERVICE puis la SECTION, le poste, la catégorie et l'échelon, la date d'embauche et le numéro Epsilon du travailleur ; joindre photo, CV, diplôme et dossier médical d'embauche. Enregistrer : la fiche part au DRH, qui la valide (le DRH, lui, valide dès l'enregistrement). Une fois validée, elle arrive dans la Paie." },
+      { t: "Affecter ou muter un travailleur", d: "Ressources humaines → « 📍 Affectation » : les travailleurs sont classés par service puis par section. Le DRH touche un nom, choisit le nouveau service et/ou la nouvelle section, puis « Enregistrer l'affectation ». Changer seulement de section : immédiat. Changer de SERVICE (mutation) : la date et le numéro de la note de mutation sont obligatoires ; la mutation entre dans l'historique du travailleur, qui n'est jamais effacé." },
+      { t: "Licencier un travailleur", d: "Ressources humaines → « 🚪 Licenciement » → « Licencier un travailleur » (DRH, ou sans DRH en poste le DGA ou le DG). Choisir le travailleur, le motif (licenciement, licenciement économique, faute lourde), la date et le NUMÉRO DE LA NOTE de licenciement (obligatoire), puis « Confirmer le licenciement »." },
+      { t: "Ce que fait le licenciement", d: "La personne perd TOUS ses postes dans l'entreprise et son accès à l'entreprise sur Epsilon (elle ne peut plus « revenir »). Sa fiche, ses bulletins de paie et ses archives sont conservés (preuves en cas de plainte pour droits non payés). Dans la Paie, le comptable la voit encore 3 MOIS avec la mention « Licencié » en rouge, en haut à droite (dans la langue de l'utilisateur), pour préparer le décompte de sortie ; ensuite son nom disparaît de la Paie. Elle est payée le mois de son licenciement, plus du tout les mois suivants." },
+    ],
+    tips: [
+      "Pour couper l'accès du licencié, sa fiche RH doit porter son numéro Epsilon : c'est ainsi qu'Epsilon retrouve son compte. Sans numéro, il est licencié dans la Paie, et un message le signale.",
+      "Le DG ne se licencie pas dans les Ressources humaines : il est remplacé par une nomination (organigramme). Personne ne peut se licencier soi-même.",
+      "La fiche complète (photo, santé, domicile, pièces) n'est visible que par le DRH (ou qui valide à sa place) ; même le DG ne la voit pas.",
+      "Le décompte de sortie (indemnités, préavis, congés) reste préparé par le comptable dans Paie › Sorties, selon la convention collective et l'accord d'établissement.",
+      "Message « Exécutez d'abord le fichier SQL 181 » : les fichiers SQL 181 (parties 1, 2 et 3) ne sont pas encore installés.",
+    ],
+    problems: [
+      { q: "« Je ne trouve pas la section dans la liste. »", a: "Elle n'existe pas encore : la créer dans « 🧩 Services et sections » (service concerné → écrire la section → ＋ Ajouter)." },
+      { q: "« Je ne peux pas changer l'affectation / licencier. »", a: "Seul le DRH (ou, sans DRH en poste, le DGA ou le DG ; le SAP par délégation du DRH) peut le faire. Le SAP inscrit et propose." },
+      { q: "« Le licencié apparaît encore chez le comptable. »", a: "C'est voulu : 3 mois avec la mention « Licencié » en rouge, pour le décompte de sortie. Ensuite il disparaît de la Paie, ses anciens bulletins restent." },
+    ],
+  },
+
+  // ───────────────────────────── SALAIRE MINIMUM ─────────────────────────────
+  {
+    id: "salaire-minimum",
+    icon: "💰",
+    title: "Salaire minimum (SMIG, SMIC) des pays d'Epsilon et alerte de la Paie",
+    who: "Comptables, RH, dirigeants ; salariés qui demandent le salaire minimum de leur pays",
+    intro:
+      "La Paie d'Epsilon Business connaît le salaire minimum légal de chaque pays d'Epsilon (montant mensuel). Si un salaire de base est plus bas, le bulletin affiche une alerte « Salaire de base inférieur au SMIG ». Montants vérifiés au 1er décembre 2026 sur les textes officiels ; Epsilon les met à jour à chaque nouveau texte (veille mensuelle).",
+    prices: [
+      ["Congo-Brazzaville", "70 400 FCFA par mois (décret n° 2024-2762, depuis le 1er janvier 2025)"],
+      ["RDC", "21 500 FC par jour, soit environ 559 000 FC par mois sur 26 jours (décret n° 25/22, depuis le 1er janvier 2026)"],
+      ["Bénin", "52 000 FCFA par mois (décret n° 2022-692)"],
+      ["Burkina Faso", "45 000 FCFA par mois (décret de 2023)"],
+      ["Cameroun", "60 000 FCFA par mois hors agriculture ; 45 000 FCFA dans l'agriculture (décret n° 2023/00338/PM)"],
+      ["Côte d'Ivoire", "75 000 FCFA par mois (décret n° 2022-986)"],
+      ["Gabon", "SMIG 80 000 FCFA par mois ; revenu minimum mensuel avec primes obligatoires 150 000 FCFA"],
+      ["Mali", "40 000 FCFA par mois (décret n° 2015-0363/P-RM)"],
+      ["Niger", "42 000 FCFA par mois (depuis le 1er janvier 2026)"],
+      ["Sénégal", "64 223 FCFA par mois, soit 370,526 FCFA de l'heure (décret n° 2023-1710)"],
+      ["France", "SMIC 1 897,35 € brut par mois, 12,51 € de l'heure (décret n° 2026-1082, depuis le 1er décembre 2026)"],
+      ["Belgique", "Revenu minimum mensuel moyen garanti 2 233,61 € brut (18 ans et plus, depuis juillet 2026)"],
+      ["États-Unis", "Minimum fédéral 7,25 $ de l'heure (environ 1 256,67 $ par mois) ; chaque État peut fixer plus"],
+      ["Canada", "Minimum fédéral 18,15 $ CA de l'heure (environ 3 146 $ par mois) depuis le 1er avril 2026 ; chaque province a le sien"],
+    ],
+    steps: [
+      { t: "Voir l'alerte", d: "Paie → bulletin du salarié : si le salaire de base est sous le salaire minimum du pays de l'entreprise, l'alerte « Salaire de base inférieur au SMIG » s'affiche. Corriger le salaire de base dans la fiche du salarié." },
+      { t: "Quand un pays change son salaire minimum", d: "L'équipe Epsilon publie la nouvelle valeur depuis le site administrateur (« 📜 Règles légales » › « Nouvelle version »), avec le texte officiel et sa date d'effet. Les paies déjà validées ne changent pas ; les mois suivants prennent le nouveau montant." },
+    ],
+    tips: [
+      "Tchad : montant pas encore confirmé par un texte officiel ; il sera ajouté dès qu'il le sera.",
+      "RDC, États-Unis, Canada : la loi fixe un montant par jour ou par heure ; le montant par mois est une conversion.",
+      "Une convention collective ou un accord d'établissement peut fixer des salaires plus élevés que le minimum légal : c'est alors la grille de la convention qui compte.",
+    ],
+  },
+
+  // ───────────────────────────── LITIGE SUR LA DIRECTION ─────────────────────────────
+  {
+    id: "litige-direction",
+    icon: "👑",
+    title: "Litige sur la direction d'une entreprise (dirigeant qui refuse de partir)",
+    who: "Propriétaires et associés d'entreprises sur Epsilon Business ; équipe du Service client",
+    intro:
+      "Normalement, chaque entreprise nomme et remplace elle-même son DG dans son organigramme : Epsilon n'intervient pas. Mais en cas de LITIGE (par exemple un gérant renvoyé par le propriétaire qui refuse de partir et garde tous les pouvoirs dans Epsilon Business), le propriétaire peut contacter le Service client. Seule la direction d'Epsilon (le PDG d'Epsilon) peut alors trancher et remplacer le dirigeant.",
+    steps: [
+      { t: "Le propriétaire contacte le Service client", d: "Écrire dans la discussion « Service client Epsilon » (ou appeler), en expliquant la situation. Epsilon IA ne peut pas faire ce changement : elle transmet à un conseiller." },
+      { t: "Envoyer une demande écrite et les preuves", d: "Le propriétaire envoie une demande écrite signée, avec les preuves qu'il est bien le propriétaire ou mandaté par les associés : statuts, registre du commerce (RCCM), décision des associés ou de l'assemblée, lettre de licenciement ou de révocation du dirigeant." },
+      { t: "Indiquer le nouveau dirigeant", d: "Donner le numéro Epsilon du nouveau dirigeant. Il doit déjà avoir un compte Epsilon, et ce numéro ne doit pas appartenir à une autre entreprise sur Epsilon Business." },
+      { t: "Décision de la direction d'Epsilon", d: "Après vérification des preuves, le PDG d'Epsilon remplace le dirigeant depuis le site administrateur. L'ancien dirigeant perd son poste et son accès à l'entreprise ; le nouveau prend le poste le plus élevé et devient le titulaire du compte de l'entreprise. La décision et son motif sont inscrits dans l'historique de l'entreprise." },
+    ],
+    tips: [
+      "C'est un recours exceptionnel, seulement en cas de litige. Sans litige, l'entreprise change son DG elle-même (organigramme).",
+      "Aucun autre membre de l'équipe Epsilon ne peut le faire : seul le PDG d'Epsilon décide.",
+      "Sans preuves suffisantes, Epsilon ne change rien et conseille de régler le litige devant les instances compétentes (tribunal de commerce, associés).",
     ],
   },
   ...EXETA_SHEETS,
