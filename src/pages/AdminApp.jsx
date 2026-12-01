@@ -17,6 +17,7 @@ import Ads from "../screens/Ads";
 import ShopPayments from "../screens/ShopPayments";
 import BizPayments from "../screens/BizPayments";
 import BizVerify from "../screens/BizVerify";
+import BizDirection from "../screens/BizDirection";
 import Escrow from "../screens/Escrow";
 import SupportPhone from "../components/SupportPhone";
 import Support from "../screens/Support";
@@ -35,7 +36,7 @@ import Team from "../screens/Team";
 import { teamUnread } from "../lib/team";
 import { printScreen } from "../lib/printDoc";
 
-const SCREENS = { overview: Overview, users: Users, calls: Calls, marketplace: Marketplace, shoppay: ShopPayments, business: BizPayments, bizverify: BizVerify, rules: Rules, calendar: Calendar, escrow: Escrow, music: Music, ringtones: Ringtones, channels: Channels, ads: Ads, support: Support, ia: EpsilonIA, reports: Reports, stats: Stats, documents: Documents, admins: Admins, versions: Versions, requests: Requests, security: Security, settings: Settings, team: Team };
+const SCREENS = { overview: Overview, users: Users, calls: Calls, marketplace: Marketplace, shoppay: ShopPayments, business: BizPayments, bizverify: BizVerify, bizdirection: BizDirection, rules: Rules, calendar: Calendar, escrow: Escrow, music: Music, ringtones: Ringtones, channels: Channels, ads: Ads, support: Support, ia: EpsilonIA, reports: Reports, stats: Stats, documents: Documents, admins: Admins, versions: Versions, requests: Requests, security: Security, settings: Settings, team: Team };
 
 export default function AdminApp({ me, onLogout, reloadMe }) {
   const [section, setSection] = useState("overview");
