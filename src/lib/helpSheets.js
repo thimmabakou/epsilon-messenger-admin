@@ -1313,6 +1313,33 @@ export const HELP_SHEETS = [
       "Sans preuves suffisantes, Epsilon ne change rien et conseille de régler le litige devant les instances compétentes (tribunal de commerce, associés).",
     ],
   },
+  // ───────────────────────────── BOUTIQUE : CODES-BARRES ET CAISSE ─────────────────────────────
+  {
+    id: "boutique-caisse",
+    icon: "🛒",
+    title: "Boutique : codes-barres, étiquettes, caisse et paiement Mobile Money",
+    who: "Boutiques et supermarchés sur Epsilon Business (caissiers, gérants, magasiniers) ; et leurs clients",
+    intro:
+      "L'onglet « 🛒 Boutique » d'Epsilon Business transforme le stock en caisse de supermarché : chaque produit a un code-barres, on imprime les étiquettes, le caissier scanne les articles, le total s'affiche, le client paie en espèces ou par Mobile Money au code marchand de la boutique, et le stock baisse tout seul.",
+    steps: [
+      { t: "Qui y a accès", d: "La direction et les postes qui ont le pouvoir « Caisse » ou « Stock » (organigramme → pouvoirs du poste), pour les entreprises de commerce, distribution, supermarché…" },
+      { t: "Réglages", d: "Boutique → « ⚙️ Réglages » : nom affiché sur les étiquettes et tickets, code marchand MTN MoMo, code marchand Airtel Money, prix affiché ou non sur les étiquettes." },
+      { t: "Entrer la marchandise", d: "Les produits viennent de l'onglet « 📦 Stock » (entrée enregistrée avec le magasinier, ex. 100 boîtes de tomates)." },
+      { t: "Prix et code-barres", d: "Boutique → « 🏷️ Produits et étiquettes » → « ✏️ Prix et code-barres » : écrire le prix de vente. Si le produit a déjà un code-barres d'usine (boîte, bouteille), le scanner avec 📷 ou le taper : rien à imprimer. Sinon laisser vide : Epsilon crée un code-barres (EAN-13 commençant par 2). Le prix n'est jamais dans le code-barres : on peut le changer sans réimprimer." },
+      { t: "Imprimer les étiquettes", d: "« 🏷️ Étiquettes » : le nombre proposé est la quantité de la dernière entrée (ex. 100). Feuilles A4 d'étiquettes autocollantes, 24 par feuille (70 × 37 mm) : nom du produit, prix (si coché) et code-barres." },
+      { t: "Encaisser", d: "Boutique → « 🧾 Caisse » : scanner chaque article avec un lecteur de codes-barres USB ou Bluetooth (il écrit le code tout seul), avec la caméra 📷, ou taper le code. Le panier et le total s'affichent ; ＋/− change la quantité. « 🧾 Encaisser » ouvre le ticket avec un code QR." },
+      { t: "Paiement", d: "Espèces : « 💵 Payé en espèces ». Mobile Money : le client paie au code marchand de la boutique avec son mot de passe ; le caissier choisit MTN MoMo ou Airtel Money, recopie le numéro de transaction du SMS et touche « ✅ Confirmer ». Le stock baisse alors automatiquement (bon de sortie « Vente V-… » dans le Stock). « 🖨️ Imprimer le ticket » sort un ticket de caisse." },
+      { t: "Le client paie depuis son téléphone", d: "Le client scanne le code QR du ticket avec Epsilon (onglet Boutiques → « 📷 Payer en boutique », ou l'appareil photo du téléphone) : il voit la boutique, les articles, le total et le code marchand, paie avec son mot de passe Mobile Money, puis envoie le numéro de transaction. La caisse le voit aussitôt ; le caissier vérifie le SMS et confirme." },
+      { t: "Ventes du jour", d: "Boutique → « 📊 Ventes du jour » : total du jour, détail espèces / MTN MoMo / Airtel Money, chaque ticket (réimpression)." },
+    ],
+    tips: [
+      "Le code QR du ticket ne contient pas d'argent, seulement un numéro de ticket : sans risque.",
+      "Bientôt : paiement Mobile Money automatique (le client confirme seulement avec son mot de passe, sans recopier de numéro) dès qu'Epsilon aura son accès officiel MTN et Airtel ; puis les cartes bancaires.",
+      "Un numéro de transaction ne peut servir qu'une fois.",
+      "Lecture des codes-barres par la caméra : selon le téléphone ; sinon un lecteur USB ou Bluetooth (le plus rapide en magasin).",
+      "Message « Exécutez d'abord le fichier SQL 184 » : les fichiers SQL 184 (parties 1, 2 et 3) ne sont pas encore installés.",
+    ],
+  },
   ...EXETA_SHEETS,
 ];
 
