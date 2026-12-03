@@ -18,6 +18,9 @@ const OP = { mtn: "MTN MoMo", airtel: "Airtel Money" };
 const code = (id) => `EPS-${String(id).padStart(5, "0")}`;
 const items = (o) => (o.items || []).map((it) => `${it.name} × ${it.qty || 1}`).join(", ");
 const lastStep = (o) => { const s = (o.steps || [])[(o.steps || []).length - 1]; return s ? `${s.k}${s.at ? ` (${dateTime(s.at)})` : ""}` : "—"; };
+// Livrée (ou à la poste, prête au retrait) depuis plus de N jours, argent gardé, acheteur sans réponse : à relancer
+const isLate = (o, days) => o.pay_status === "gardee" && o.status === "en_cours"
+  && (o.steps || []).some((e) => ["livree", "poste", "prete"].includes(e.k) && e.at && Date.now() - new Date(e.at).getTime() > days * 86400000);
 
 export default function Escrow() {
   const { can, deny, act, me } = useAdmin();
@@ -38,11 +41,12 @@ export default function Escrow() {
   const L = {
     verifier: orders.filter((o) => o.pay_status === "declaree"),
     gardee: orders.filter((o) => o.pay_status === "gardee"),
+    relancer: orders.filter((o) => isLate(o, data?.settings?.days ?? 3)),
     litige: orders.filter((o) => o.pay_status === "litige"),
     versements: payouts.filter((p) => p.status === "demandee"),
     historique: orders.filter((o) => ["versee", "remboursee", "refusee"].includes(o.pay_status)),
   };
-  const TABS = [["verifier", "À vérifier"], ["gardee", "Argent gardé"], ["litige", "Litiges"], ["versements", "Versements à faire"], ["historique", "Historique"]];
+  const TABS = [["verifier", "À vérifier"], ["gardee", "Argent gardé"], ["relancer", "À relancer"], ["litige", "Litiges"], ["versements", "Versements à faire"], ["historique", "Historique"]];
   const guard = (fn) => (allowed ? fn() : deny(PERM));
   const rpc = (name, args) => async () => { const { error: e } = await supabase.rpc(name, args); if (e) throw new Error(e.message); };
 
@@ -65,7 +69,7 @@ export default function Escrow() {
           blocks: [{ h: "Situation de la caisse" }, summary, { h: tabName }, { table }] });
       }}>🖨️ Imprimer</button>}
     </ScreenTitle>
-    <Note icon="🔒">L'acheteur paie au <b>numéro Epsilon</b> et donne le code de son SMS. Après vérification (les deux codes identiques), l'argent est <b>gardé par Epsilon</b>. Il est versé au vendeur, moins la commission de <b>{data?.settings?.pct ?? 3} %</b>, quand l'acheteur touche « Commande reçue », ou automatiquement <b>{data?.settings?.days ?? 3} jours</b> après la livraison sans réclamation. En cas de litige, c'est vous qui tranchez.</Note>
+    <Note icon="🔒">L'acheteur paie par <b>MTN MoMo automatique</b> (l'argent est gardé tout de suite) ou au <b>numéro Epsilon</b> avec le code de son SMS (à vérifier ici). L'argent reste <b>gardé par Epsilon</b> (compte séquestre) et n'est versé au vendeur, moins la commission de <b>{data?.settings?.pct ?? 3} %</b>, <b>que quand l'acheteur touche « Commande reçue »</b>. Si l'acheteur ne confirme pas <b>{data?.settings?.days ?? 3} jours</b> après la livraison, la commande passe dans « À relancer » : appelez-le, puis décidez. En cas de litige, c'est vous qui tranchez.</Note>
     {!data && <Loading error={error} />}
     {data && (<>
       <section className="cards-grid">
@@ -76,12 +80,12 @@ export default function Escrow() {
             <div className="metric-body"><span className="metric-label">{l}</span><strong className="metric-value">{fmt(v)} FCFA</strong><span className="metric-trend">{t}</span></div></div>
         ))}
       </section>
-      {data.auto_released > 0 && <Note icon="⏱️">{data.auto_released} commande(s) viennent d'être versées automatiquement au vendeur (délai dépassé, sans réclamation).</Note>}
+      {L.relancer.length > 0 && <Note icon="📞">{L.relancer.length} commande(s) livrée(s) que l'acheteur n'a pas encore confirmée(s) : voir « À relancer ».</Note>}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
         <Pills options={TABS.map(([k, l]) => [k, `${l} (${L[k].length})`])} value={tab} onChange={setTab} />
         {me?.isPdg && <button className="action-button neutral" onClick={() => setCfg({ pct: String(data.settings?.pct ?? 3), days: String(data.settings?.days ?? 3) })}>⚙️ Réglages</button>}
       </div>
-      {L[tab].length === 0 && <Empty icon={tab === "litige" ? "🤝" : "💳"} text={tab === "litige" ? "Aucun litige. 👍" : "Rien ici pour le moment."} />}
+      {L[tab].length === 0 && <Empty icon={tab === "litige" ? "🤝" : "💳"} text={tab === "litige" ? "Aucun litige. 👍" : tab === "relancer" ? "Aucune commande à relancer. 👍" : "Rien ici pour le moment."} />}
 
       <div className="mp-section">
         {tab !== "versements" && L[tab].map((o) => (
@@ -102,6 +106,13 @@ export default function Escrow() {
               <div className="mp-actions" style={{ flexDirection: "column", alignItems: "stretch" }}>
                 <button className="action-button primary" onClick={() => guard(() => setCheck(o))}>✅ Vérifier</button>
                 <button className="action-button danger" onClick={() => guard(() => setReject({ o, reason: "" }))}>❌ Refuser</button>
+              </div>
+            )}
+            {tab === "relancer" && (
+              <div className="mp-actions" style={{ flexDirection: "column", alignItems: "stretch" }}>
+                {o.buyer?.phone && <a className="action-button neutral" href={`tel:${o.buyer.phone}`}>📞 Appeler l'acheteur</a>}
+                <button className="action-button primary" onClick={() => guard(() => setJudge({ o, to: "vendeur", note: "" }))}>💼 Colis reçu : payer le vendeur</button>
+                <button className="action-button danger" onClick={() => guard(() => setJudge({ o, to: "acheteur", note: "" }))}>↩️ Rembourser l'acheteur</button>
               </div>
             )}
             {tab === "litige" && (
@@ -147,12 +158,13 @@ export default function Escrow() {
     )}
     {judge && (
       <Modal onClose={() => setJudge(null)} title={judge.to === "vendeur" ? `💼 Payer le vendeur — ${code(judge.o.id)}` : `↩️ Rembourser l'acheteur — ${code(judge.o.id)}`}>
-        <span className="field-hint">Problème signalé : « {judge.o.dispute_reason} »</span>
+        {judge.o.pay_status === "litige" ? <span className="field-hint">Problème signalé : « {judge.o.dispute_reason} »</span>
+          : <span className="field-hint">L'acheteur n'a pas confirmé la réception (dernière étape : {lastStep(judge.o)}). Décidez seulement après l'avoir contacté.</span>}
         <span className="field-hint">{judge.to === "vendeur" ? `Le vendeur reçoit ${fmt(Math.round(judge.o.pay_amount * (1 - (data?.settings?.pct ?? 3) / 100)))} FCFA dans son solde.` : `Un remboursement de ${fmt(judge.o.pay_amount)} FCFA à envoyer à l'acheteur sera ajouté dans « Versements à faire ».`}</span>
         <textarea rows={3} placeholder="Votre décision, expliquée (visible par l'acheteur et le vendeur)" value={judge.note} maxLength={500} onChange={(e) => setJudge({ ...judge, note: e.target.value })} />
         <div className="mp-actions">
           <button className={"action-button " + (judge.to === "vendeur" ? "primary" : "danger")} disabled={judge.note.trim().length < 5}
-            onClick={async () => { if (await act(rpc("eg_escrow_resolve", { p_order: judge.o.id, p_to: judge.to, p_note: judge.note }), "Litige tranché.")) setJudge(null); }}>Confirmer</button>
+            onClick={async () => { if (await act(rpc("eg_escrow_resolve", { p_order: judge.o.id, p_to: judge.to, p_note: judge.note }), judge.o.pay_status === "litige" ? "Litige tranché." : "Décision enregistrée.")) setJudge(null); }}>Confirmer</button>
           <button className="action-button neutral" onClick={() => setJudge(null)}>Annuler</button>
         </div>
       </Modal>
@@ -173,7 +185,7 @@ export default function Escrow() {
       <Modal onClose={() => setCfg(null)} title="⚙️ Réglages du paiement sécurisé">
         <label className="field-hint">Commission d'Epsilon (%)</label>
         <input inputMode="decimal" value={cfg.pct} onChange={(e) => setCfg({ ...cfg, pct: e.target.value })} />
-        <label className="field-hint">Versement automatique au vendeur, après la livraison (jours)</label>
+        <label className="field-hint">Relancer l'acheteur s'il n'a pas confirmé, après la livraison (jours)</label>
         <input inputMode="numeric" value={cfg.days} onChange={(e) => setCfg({ ...cfg, days: e.target.value })} />
         <div className="mp-actions">
           <button className="action-button primary" onClick={async () => { if (await act(rpc("eg_escrow_settings", { p_pct: Number(String(cfg.pct).replace(",", ".")), p_days: Number(cfg.days) }), "Réglages enregistrés.")) setCfg(null); }}>Enregistrer</button>
