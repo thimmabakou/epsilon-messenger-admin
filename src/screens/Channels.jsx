@@ -56,6 +56,7 @@ export default function Channels() {
   const [form, setForm] = useState({ name: "", description: "", phone: "", logo: null });
   const [pay, setPay] = useState(null);       // { c, kind: "formule"|"recharge", plan, months, amount, minutes, note }
   const [hist, setHist] = useState(null);     // chaîne dont on regarde l'historique
+  const [ownerEdit, setOwnerEdit] = useState(null); // { c, phone } : changer le responsable de la chaîne (vente…)
   const logoIn = useRef(null);
 
   const { data, error, reload } = useLoad(async () => {
@@ -79,16 +80,32 @@ export default function Channels() {
   const rows = data || [];
   const protect = (title, run) => (allowed ? setGate({ title, run: async () => { setGate(null); await run(); reload?.(); } }) : deny("PDG"));
 
+  // ---------- Changer le responsable (vente de la chaîne…) : validation du PDG, fichier SQL 192 ----------
+  const changeOwner = () => {
+    if (!allowed) return deny("PDG");
+    const { c, phone } = ownerEdit || {};
+    if (!c || !phone?.trim()) return act(async () => { throw new Error("Indiquez le numéro du nouveau responsable."); });
+    act(async () => {
+      const owner = await findByPhone(phone);
+      if (!owner) throw new Error("Aucun compte Epsilon avec ce numéro. Le nouveau responsable doit d'abord s'inscrire dans l'application.");
+      if (owner.id === c.owner_id) throw new Error("Cette personne est déjà le responsable de la chaîne.");
+      protect(`Rattacher la chaîne « ${c.name} » à ${fullName(owner)} (${owner.phone || phone.trim()})`, () => act(async () => {
+        const { error: e } = await supabase.rpc("eg_tv_set_owner", { p_channel: c.id, p_user: owner.id });
+        if (e) throw new Error(/function|schema cache|does not exist/i.test(e.message || "") ? "Exécutez d'abord le fichier SQL 192 dans Supabase." : e.message);
+        setOwnerEdit(null);
+      }, "👤 Nouveau responsable enregistré. L'ancien n'a plus accès à la chaîne."));
+    });
+  };
+
   // ---------- Créer une chaîne ----------
   const create = () => {
     if (!allowed) return deny("PDG");
     if (form.name.trim().length < 2) return act(async () => { throw new Error("Indiquez le nom de la chaîne."); });
+    // Chaque chaîne est rattachée dès sa création au numéro de son responsable (son compte Epsilon)
+    if (!form.phone.trim()) return act(async () => { throw new Error("Indiquez le numéro du responsable de la chaîne : c'est lui qui aura accès à la chaîne (programmes, vidéos, directs)."); });
     protect(`Créer la chaîne « ${form.name.trim()} »`, () => act(async () => {
-      let owner = null;
-      if (form.phone.trim()) {
-        owner = await findByPhone(form.phone);
-        if (!owner) throw new Error("Aucun compte Epsilon avec ce numéro. Le responsable de la chaîne doit d'abord s'inscrire dans l'application.");
-      }
+      const owner = await findByPhone(form.phone);
+      if (!owner) throw new Error("Aucun compte Epsilon avec ce numéro. Le responsable de la chaîne doit d'abord s'inscrire dans l'application.");
       const logo_url = form.logo ? await uploadMusicFile(form.logo, "tv-logos") : null;
       await q(supabase.from("tv_channels").insert({
         name: form.name.trim(), description: form.description.trim() || null, owner_id: owner?.id || null, logo_url, status: "active",
@@ -184,8 +201,8 @@ export default function Channels() {
         <strong style={{ fontSize: 14 }}>Nouvelle chaîne</strong>
         <input placeholder="Nom de la chaîne (ex. Télé Bouenza)" value={form.name} maxLength={60} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="off" />
         <textarea placeholder="Présentation (facultatif)" rows={3} value={form.description} maxLength={400} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <input placeholder="Téléphone du responsable (son compte Epsilon)" value={form.phone} inputMode="tel" onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="off" />
-        <span className="field-hint">Le responsable pourra publier les vidéos et faire les directs depuis l'application.</span>
+        <input placeholder="Téléphone du responsable (obligatoire : son compte Epsilon)" value={form.phone} inputMode="tel" onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="off" />
+        <span className="field-hint">Obligatoire : la chaîne est rattachée à ce numéro. Le responsable publie les programmes, les vidéos et fait les directs depuis l'application. Il pourra être changé plus tard (« 👤 Changer de responsable », avec validation du PDG).</span>
         <button className="action-button neutral" onClick={() => logoIn.current?.click()}>🖼️ {form.logo ? form.logo.name : "Logo de la chaîne (facultatif)"}</button>
         <input ref={logoIn} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { setForm({ ...form, logo: e.target.files?.[0] || null }); e.target.value = ""; }} />
         <div className="mp-actions">
@@ -231,11 +248,23 @@ export default function Channels() {
                 const list = await q(supabase.from("tv_payments").select("*").eq("channel_id", c.id).order("created_at"));
                 await printContract(c, list, { plans: PLANS, pricePerMinute: PRICE_PER_MINUTE, studioPrice: STUDIO_PRICE, storagePriceGb: STORAGE_PRICE_GB });
               })}>📄 Contrat d'abonnement</button>
+              <button className="action-button neutral" onClick={() => (allowed ? setOwnerEdit(ownerEdit?.c.id === c.id ? null : { c, phone: "" }) : deny("PDG"))}>👤 Changer de responsable</button>
               <button className="action-button neutral" onClick={() => setNo(c)}>🔢 Numéro de canal</button>
               <button className="action-button neutral" onClick={() => togglePause(c)}>{c.status === "active" ? "⏸ Pause" : "▶ Reprendre"}</button>
               {(c.ticker || []).length > 0 && <button className="action-button neutral" onClick={() => clearTicker(c)}>🧹 Retirer les bandeaux</button>}
               <button className="action-button danger" onClick={() => remove(c)}>🗑️ Supprimer</button>
             </div>
+            {ownerEdit?.c.id === c.id && (
+              <div className="ver-form" style={{ gridColumn: "1 / -1", width: "100%", marginTop: 8 }}>
+                <strong style={{ fontSize: 14 }}>Nouveau responsable de « {c.name} »</strong>
+                <span className="field-hint">Responsable actuel : {c.owner ? `${fullName(c.owner)} (${c.owner.phone || "—"})` : "aucun"}. Après le changement, l'ancien responsable n'a plus accès à la chaîne ni à son espace Epsilon Business.</span>
+                <input placeholder="Téléphone du nouveau responsable (son compte Epsilon)" value={ownerEdit.phone} inputMode="tel" onChange={(e) => setOwnerEdit({ ...ownerEdit, phone: e.target.value })} autoComplete="off" />
+                <div className="mp-actions">
+                  <button className="action-button primary" onClick={changeOwner}>💾 Enregistrer (validation PDG)</button>
+                  <button className="action-button neutral" onClick={() => setOwnerEdit(null)}>Annuler</button>
+                </div>
+              </div>
+            )}
             {hist?.id === c.id && (
               <div style={{ gridColumn: "1 / -1", width: "100%", marginTop: 8 }}>
                 {payments.data?.length > 0 && <button className="action-button neutral" style={{ marginBottom: 6 }} onClick={() => printPayments(c, payments.data)}>🖨️ Imprimer l'historique</button>}
