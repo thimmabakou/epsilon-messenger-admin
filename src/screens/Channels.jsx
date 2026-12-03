@@ -57,8 +57,11 @@ export default function Channels() {
   const [form, setForm] = useState({ name: "", description: "", phone: "", logo: null });
   const [pay, setPay] = useState(null);       // { c, kind: "formule"|"recharge", plan, months, amount, minutes, note }
   const [hist, setHist] = useState(null);     // chaîne dont on regarde l'historique
+  const [chEdit, setChEdit] = useState(null);   // { c, name, description, logo, cover } : modifier le nom, la description, le logo, la couverture
   const [ownerEdit, setOwnerEdit] = useState(null); // { c, phone } : changer le responsable de la chaîne (vente…)
   const logoIn = useRef(null);
+  const editLogoIn = useRef(null);
+  const editCoverIn = useRef(null);
 
   const { data, error, reload } = useLoad(async () => {
     const chans = await q(supabase.from("tv_channels").select("*").order("created_at", { ascending: false }));
@@ -80,6 +83,21 @@ export default function Channels() {
   const payments = useLoad(async () => (hist ? q(supabase.from("tv_payments").select("*").eq("channel_id", hist.id).order("created_at", { ascending: false })) : null), [hist?.id]);
   const rows = data || [];
   const protect = (title, run) => (allowed ? setGate({ title, run: async () => { setGate(null); await run(); reload?.(); } }) : deny("PDG"));
+
+  // ---------- Modifier la chaîne (nom, description, logo, couverture) : validation du PDG ----------
+  const saveEdit = () => {
+    if (!allowed) return deny("PDG");
+    const { c, name, description, logo, cover } = chEdit || {};
+    if (!c) return;
+    if (name.trim().length < 2) return act(async () => { throw new Error("Le nom de la chaîne doit avoir au moins 2 lettres."); });
+    protect(`Modifier la chaîne « ${c.name} »`, () => act(async () => {
+      const patch = { name: name.trim(), description: description.trim() || null };
+      if (logo) patch.logo_url = await uploadMusicFile(logo, "tv-logos");
+      if (cover) patch.cover_url = await uploadMusicFile(cover, "tv-logos");
+      await q(supabase.from("tv_channels").update(patch).eq("id", c.id));
+      setChEdit(null);
+    }, "✏️ Chaîne modifiée."));
+  };
 
   // ---------- Changer le responsable (vente de la chaîne…) : validation du PDG, fichier SQL 192 ----------
   const changeOwner = () => {
@@ -251,12 +269,35 @@ export default function Channels() {
                 const list = await q(supabase.from("tv_payments").select("*").eq("channel_id", c.id).order("created_at"));
                 await printContract(c, list, { plans: PLANS, pricePerMinute: PRICE_PER_MINUTE, studioPrice: STUDIO_PRICE, storagePriceGb: STORAGE_PRICE_GB });
               })}>📄 Contrat d'abonnement</button>
+              <button className="action-button neutral" onClick={() => (allowed ? setChEdit(chEdit?.c.id === c.id ? null : { c, name: c.name || "", description: c.description || "", logo: null, cover: null }) : deny("PDG"))}>✏️ Modifier la chaîne</button>
               <button className="action-button neutral" onClick={() => (allowed ? setOwnerEdit(ownerEdit?.c.id === c.id ? null : { c, phone: "" }) : deny("PDG"))}>👤 Changer de responsable</button>
               <button className="action-button neutral" onClick={() => setNo(c)}>🔢 Numéro de canal</button>
               <button className="action-button neutral" onClick={() => togglePause(c)}>{c.status === "active" ? "⏸ Pause" : "▶ Reprendre"}</button>
               {(c.ticker || []).length > 0 && <button className="action-button neutral" onClick={() => clearTicker(c)}>🧹 Retirer les bandeaux</button>}
               <button className="action-button danger" onClick={() => remove(c)}>🗑️ Supprimer</button>
             </div>
+            {chEdit?.c.id === c.id && (
+              <div className="ver-form" style={{ gridColumn: "1 / -1", width: "100%", marginTop: 8 }}>
+                <strong style={{ fontSize: 14 }}>Modifier « {c.name} »</strong>
+                <span className="field-hint">Nom, présentation, logo et image de couverture. Le changement est visible tout de suite dans l'application.</span>
+                <input placeholder="Nom de la chaîne" value={chEdit.name} maxLength={60} onChange={(e) => setChEdit({ ...chEdit, name: e.target.value })} autoComplete="off" />
+                <textarea placeholder="Présentation / slogan" rows={3} value={chEdit.description} maxLength={400} onChange={(e) => setChEdit({ ...chEdit, description: e.target.value })} />
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  {(chEdit.logo ? URL.createObjectURL(chEdit.logo) : c.logo_url) && <img src={chEdit.logo ? URL.createObjectURL(chEdit.logo) : c.logo_url} alt="" style={{ width: 56, height: 56, objectFit: "cover", borderRadius: 10 }} />}
+                  <button className="action-button neutral" onClick={() => editLogoIn.current?.click()}>🖼️ {chEdit.logo ? chEdit.logo.name : "Changer le logo"}</button>
+                  <input ref={editLogoIn} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { setChEdit({ ...chEdit, logo: e.target.files?.[0] || null }); e.target.value = ""; }} />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  {(chEdit.cover ? URL.createObjectURL(chEdit.cover) : c.cover_url) && <img src={chEdit.cover ? URL.createObjectURL(chEdit.cover) : c.cover_url} alt="" style={{ width: 104, height: 56, objectFit: "cover", borderRadius: 8 }} />}
+                  <button className="action-button neutral" onClick={() => editCoverIn.current?.click()}>🌄 {chEdit.cover ? chEdit.cover.name : "Changer l'image de couverture"}</button>
+                  <input ref={editCoverIn} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { setChEdit({ ...chEdit, cover: e.target.files?.[0] || null }); e.target.value = ""; }} />
+                </div>
+                <div className="mp-actions">
+                  <button className="action-button primary" onClick={saveEdit}>💾 Enregistrer (validation PDG)</button>
+                  <button className="action-button neutral" onClick={() => setChEdit(null)}>Annuler</button>
+                </div>
+              </div>
+            )}
             {ownerEdit?.c.id === c.id && (
               <div className="ver-form" style={{ gridColumn: "1 / -1", width: "100%", marginTop: 8 }}>
                 <strong style={{ fontSize: 14 }}>Nouveau responsable de « {c.name} »</strong>
