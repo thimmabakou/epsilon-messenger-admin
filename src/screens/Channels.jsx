@@ -8,6 +8,7 @@ import { supabase, q } from "../lib/supabase";
 import { useAdmin, useLoad, Loading } from "../lib/admin";
 import PrivateCodes, { CodesRegistry } from "../components/PrivateCodes";
 import PaintText from "../components/PaintText";
+import ZoomPad from "../components/ZoomPad";
 import { colsFromSegs, segsFromCols, resizeCols } from "../lib/brand";
 import ChannelRequests from "../components/ChannelRequests";
 import { COUNTRIES, dateOnly, fmt, fullName } from "../lib/format";
@@ -100,6 +101,7 @@ export default function Channels() {
         subtitle: e.subtitle.trim() || null,
         sub_segs: e.subtitle.trim() ? segsFromCols(e.subtitle.trim(), resizeCols(e.subtitle.trim(), e.subCols)) : null,
         logo_zoom: e.zoomOn ? Number(e.zoom) : null, logo_x: e.zoomOn ? Number(e.x) : null, logo_y: e.zoomOn ? Number(e.y) : null,
+        bug_size: e.bugOn ? Number(e.bugSize) : null, bug_zoom: e.bugOn ? Number(e.bugZoom) : null, bug_x: e.bugOn ? Number(e.bugX) : null, bug_y: e.bugOn ? Number(e.bugY) : null,
       };
       if (logo) patch.logo_url = await uploadMusicFile(logo, "tv-logos");
       if (cover) patch.cover_url = await uploadMusicFile(cover, "tv-logos");
@@ -280,7 +282,8 @@ export default function Channels() {
               })}>📄 Contrat d'abonnement</button>
               <button className="action-button neutral" onClick={() => (allowed ? setChEdit(chEdit?.c.id === c.id ? null : { c, name: c.name || "", description: c.description || "", logo: null, cover: null, logoUrl: null,
                 nameCols: colsFromSegs(c.name_segs, c.name || ""), subtitle: c.subtitle || "", subCols: colsFromSegs(c.sub_segs, c.subtitle || ""),
-                brushN: "#0B8F5A", brushS: "#0B8F5A", zoomOn: c.logo_zoom != null || c.logo_x != null, zoom: c.logo_zoom ?? 1, x: c.logo_x ?? 0, y: c.logo_y ?? 0 }) : deny("PDG"))}>✏️ Modifier la chaîne</button>
+                brushN: "#0B8F5A", brushS: "#0B8F5A", zoomOn: c.logo_zoom != null || c.logo_x != null, zoom: c.logo_zoom ?? 1, x: c.logo_x ?? 0, y: c.logo_y ?? 0,
+                bugOn: c.bug_size != null || c.bug_zoom != null, bugSize: c.bug_size ?? 36, bugZoom: c.bug_zoom ?? 1, bugX: c.bug_x ?? 0, bugY: c.bug_y ?? 0 }) : deny("PDG"))}>✏️ Modifier la chaîne</button>
               <button className="action-button neutral" onClick={() => (allowed ? setOwnerEdit(ownerEdit?.c.id === c.id ? null : { c, phone: "" }) : deny("PDG"))}>👤 Changer de responsable</button>
               <button className="action-button neutral" onClick={() => setNo(c)}>🔢 Numéro de canal</button>
               <button className="action-button neutral" onClick={() => togglePause(c)}>{c.status === "active" ? "⏸ Pause" : "▶ Reprendre"}</button>
@@ -323,6 +326,31 @@ export default function Channels() {
                       <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, y: Math.max(-100, chEdit.y - 5) })}>⬆️</button>
                       <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, y: Math.min(100, chEdit.y + 5) })}>⬇️</button>
                       <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, zoom: 1, x: 0, y: 0 })}>↺ Remettre</button>
+                    </div>
+                  </div>
+                )}
+                <strong style={{ fontSize: 13, marginTop: 6 }}>Icône en haut à droite de la vidéo</strong>
+                <span className="field-hint">La petite icône qui s'affiche à côté du nom, sur l'écran de la chaîne. Agrandissez-la et zoomez dedans pour qu'elle se voie bien.</span>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
+                  <input type="checkbox" checked={chEdit.bugOn} onChange={(e) => setChEdit({ ...chEdit, bugOn: e.target.checked })} /> Régler cette icône
+                </label>
+                {chEdit.bugOn && (
+                  <div style={{ display: "grid", gap: 8 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <span style={{ fontSize: 13 }}>Taille</span>
+                      <input type="range" min="16" max="80" step="2" value={chEdit.bugSize} onChange={(e) => setChEdit({ ...chEdit, bugSize: +e.target.value })} style={{ flex: 1 }} />
+                      <b style={{ minWidth: 44, textAlign: "right" }}>{chEdit.bugSize}</b>
+                    </div>
+                    <ZoomPad zoom={chEdit.bugZoom} x={chEdit.bugX} y={chEdit.bugY} onChange={(v) => setChEdit({ ...chEdit, bugZoom: v.zoom, bugX: v.x, bugY: v.y })} />
+                    <div style={{ background: "#000", borderRadius: 10, padding: 10, display: "flex", justifyContent: "flex-end" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#fff", fontWeight: 800, fontSize: 14, background: "rgba(0,0,0,.45)", borderRadius: 8, padding: "2px 8px 2px 2px" }}>
+                        {(chEdit.logoUrl || c.logo_url) && (
+                          <span style={{ width: chEdit.bugSize, height: chEdit.bugSize, borderRadius: chEdit.bugSize * 0.23, overflow: "hidden", background: "#fff", display: "block", flexShrink: 0 }}>
+                            <img src={chEdit.logoUrl || c.logo_url} alt="" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", transform: `translate(${chEdit.bugX}%, ${chEdit.bugY}%) scale(${chEdit.bugZoom})` }} />
+                          </span>
+                        )}
+                        <span>{(segsFromCols(chEdit.name.trim(), resizeCols(chEdit.name.trim(), chEdit.nameCols)) || [{ t: chEdit.name.trim(), c: null }]).map((g, i) => <span key={i} style={g.c ? { color: g.c } : undefined}>{g.t}</span>)}</span>
+                      </div>
                     </div>
                   </div>
                 )}
