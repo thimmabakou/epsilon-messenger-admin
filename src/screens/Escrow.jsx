@@ -18,9 +18,9 @@ const OP = { mtn: "MTN MoMo", airtel: "Airtel Money" };
 const code = (id) => `EPS-${String(id).padStart(5, "0")}`;
 const items = (o) => (o.items || []).map((it) => `${it.name} × ${it.qty || 1}`).join(", ");
 const lastStep = (o) => { const s = (o.steps || [])[(o.steps || []).length - 1]; return s ? `${s.k}${s.at ? ` (${dateTime(s.at)})` : ""}` : "—"; };
-// Livrée (ou à la poste, prête au retrait) depuis plus de N jours, argent gardé, acheteur sans réponse : à relancer
-const isLate = (o, days) => o.pay_status === "gardee" && o.status === "en_cours"
-  && (o.steps || []).some((e) => ["livree", "poste", "prete"].includes(e.k) && e.at && Date.now() - new Date(e.at).getTime() > days * 86400000);
+// Délai de livraison convenu dépassé, argent gardé, ni « colis reçu » ni remboursement : à relancer (fichier SQL 188)
+const isLate = (o) => o.pay_status === "gardee" && o.status === "en_cours" && o.deliver_deadline && new Date(o.deliver_deadline).getTime() < Date.now();
+const dShort = (x) => new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 
 export default function Escrow() {
   const { can, deny, act, me } = useAdmin();
@@ -41,7 +41,7 @@ export default function Escrow() {
   const L = {
     verifier: orders.filter((o) => o.pay_status === "declaree"),
     gardee: orders.filter((o) => o.pay_status === "gardee"),
-    relancer: orders.filter((o) => isLate(o, data?.settings?.days ?? 3)),
+    relancer: orders.filter((o) => isLate(o)),
     litige: orders.filter((o) => o.pay_status === "litige"),
     versements: payouts.filter((p) => p.status === "demandee"),
     historique: orders.filter((o) => ["versee", "remboursee", "refusee"].includes(o.pay_status)),
@@ -69,7 +69,7 @@ export default function Escrow() {
           blocks: [{ h: "Situation de la caisse" }, summary, { h: tabName }, { table }] });
       }}>🖨️ Imprimer</button>}
     </ScreenTitle>
-    <Note icon="🔒">L'acheteur paie par <b>MTN MoMo automatique</b> (l'argent est gardé tout de suite) ou au <b>numéro Epsilon</b> avec le code de son SMS (à vérifier ici). L'argent reste <b>gardé par Epsilon</b> (compte séquestre) et n'est versé au vendeur, moins la commission de <b>{data?.settings?.pct ?? 3} %</b>, <b>que quand l'acheteur touche « Commande reçue »</b>. Si l'acheteur ne confirme pas <b>{data?.settings?.days ?? 3} jours</b> après la livraison, la commande passe dans « À relancer » : appelez-le, puis décidez. En cas de litige, c'est vous qui tranchez.</Note>
+    <Note icon="🔒">L'acheteur paie par <b>MTN MoMo automatique</b> (l'argent est gardé tout de suite) ou au <b>numéro Epsilon</b> avec le code de son SMS (à vérifier ici). L'argent reste <b>gardé par Epsilon</b> (compte séquestre) et n'est versé au vendeur, moins la commission de <b>{data?.settings?.pct ?? 3} %</b>, <b>que quand l'acheteur touche « Commande reçue »</b>. Le vendeur propose un <b>délai de livraison</b> (7 jours par défaut dans le même pays, obligatoire pour l'étranger) ; le compte à rebours part au paiement. Même pays : délai dépassé sans « colis reçu » → <b>remboursement automatique</b>. Étranger : l'acheteur peut demander son remboursement <b>5 jours après</b> le délai. Les commandes au délai dépassé apparaissent dans « À relancer ». En cas de litige (acheteur ou vendeur), c'est vous qui tranchez.</Note>
     {!data && <Loading error={error} />}
     {data && (<>
       <section className="cards-grid">
@@ -80,7 +80,8 @@ export default function Escrow() {
             <div className="metric-body"><span className="metric-label">{l}</span><strong className="metric-value">{fmt(v)} FCFA</strong><span className="metric-trend">{t}</span></div></div>
         ))}
       </section>
-      {L.relancer.length > 0 && <Note icon="📞">{L.relancer.length} commande(s) livrée(s) que l'acheteur n'a pas encore confirmée(s) : voir « À relancer ».</Note>}
+      {data.auto_released > 0 && <Note icon="↩️">{data.auto_released} commande(s) viennent d'être remboursées automatiquement (même pays, colis non reçu dans le délai) : voir « Versements à faire ».</Note>}
+      {L.relancer.length > 0 && <Note icon="📞">{L.relancer.length} commande(s) au délai de livraison dépassé, sans « colis reçu » : voir « À relancer ».</Note>}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
         <Pills options={TABS.map(([k, l]) => [k, `${l} (${L[k].length})`])} value={tab} onChange={setTab} />
         {me?.isPdg && <button className="action-button neutral" onClick={() => setCfg({ pct: String(data.settings?.pct ?? 3), days: String(data.settings?.days ?? 3) })}>⚙️ Réglages</button>}
@@ -96,6 +97,7 @@ export default function Escrow() {
               <span className="field-hint">Articles : {items(o)}</span>
               <span className="field-hint">{OP[o.pay_op] || o.pay_op} · code de l'acheteur : <b style={{ fontSize: 15 }}>{o.pay_ref}</b> · déclaré le {dateTime(o.pay_declared_at)}</span>
               {o.pay_held_at && <span className="field-hint">Vérifié le {dateTime(o.pay_held_at)} · dernière étape du colis : {lastStep(o)}</span>}
+              {o.deliver_deadline && <span className="field-hint">🚚 {o.abroad ? "Étranger" : "Même pays"} · délai {o.deliver_days || (o.abroad ? "—" : 7)} jours · colis attendu avant le <b>{dShort(o.deliver_deadline)}</b>{o.abroad ? ` · remboursement possible dès le ${dShort(new Date(o.deliver_deadline).getTime() + 5 * 86400000)}` : ""}</span>}
               {o.pay_status === "litige" && <span className="field-hint" style={{ color: "#b42318" }}>⚠️ Problème signalé le {dateTime(o.dispute_at)} : « {o.dispute_reason} »</span>}
               {o.pay_status === "versee" && <span className="field-hint">✅ Versé au vendeur : {fmt(o.seller_amount)} FCFA · commission {fmt(o.commission)} FCFA · le {dateTime(o.released_at)}</span>}
               {o.pay_status === "remboursee" && <span className="field-hint">↩️ Remboursé à l'acheteur le {dateTime(o.released_at)}</span>}
@@ -159,7 +161,7 @@ export default function Escrow() {
     {judge && (
       <Modal onClose={() => setJudge(null)} title={judge.to === "vendeur" ? `💼 Payer le vendeur — ${code(judge.o.id)}` : `↩️ Rembourser l'acheteur — ${code(judge.o.id)}`}>
         {judge.o.pay_status === "litige" ? <span className="field-hint">Problème signalé : « {judge.o.dispute_reason} »</span>
-          : <span className="field-hint">L'acheteur n'a pas confirmé la réception (dernière étape : {lastStep(judge.o)}). Décidez seulement après l'avoir contacté.</span>}
+          : <span className="field-hint">Délai de livraison dépassé{judge.o.deliver_deadline ? ` (le ${dShort(judge.o.deliver_deadline)})` : ""}, sans « colis reçu » (dernière étape : {lastStep(judge.o)}). Décidez seulement après avoir contacté l'acheteur et le vendeur.</span>}
         <span className="field-hint">{judge.to === "vendeur" ? `Le vendeur reçoit ${fmt(Math.round(judge.o.pay_amount * (1 - (data?.settings?.pct ?? 3) / 100)))} FCFA dans son solde.` : `Un remboursement de ${fmt(judge.o.pay_amount)} FCFA à envoyer à l'acheteur sera ajouté dans « Versements à faire ».`}</span>
         <textarea rows={3} placeholder="Votre décision, expliquée (visible par l'acheteur et le vendeur)" value={judge.note} maxLength={500} onChange={(e) => setJudge({ ...judge, note: e.target.value })} />
         <div className="mp-actions">
@@ -185,8 +187,7 @@ export default function Escrow() {
       <Modal onClose={() => setCfg(null)} title="⚙️ Réglages du paiement sécurisé">
         <label className="field-hint">Commission d'Epsilon (%)</label>
         <input inputMode="decimal" value={cfg.pct} onChange={(e) => setCfg({ ...cfg, pct: e.target.value })} />
-        <label className="field-hint">Relancer l'acheteur s'il n'a pas confirmé, après la livraison (jours)</label>
-        <input inputMode="numeric" value={cfg.days} onChange={(e) => setCfg({ ...cfg, days: e.target.value })} />
+        <span className="field-hint">Le délai de livraison est maintenant convenu commande par commande entre le vendeur et l'acheteur (7 jours par défaut dans le même pays).</span>
         <div className="mp-actions">
           <button className="action-button primary" onClick={async () => { if (await act(rpc("eg_escrow_settings", { p_pct: Number(String(cfg.pct).replace(",", ".")), p_days: Number(cfg.days) }), "Réglages enregistrés.")) setCfg(null); }}>Enregistrer</button>
           <button className="action-button neutral" onClick={() => setCfg(null)}>Annuler</button>
