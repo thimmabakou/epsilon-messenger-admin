@@ -17,7 +17,12 @@ export default function ChannelRequests({ allowed, deny, act }) {
   const [reason, setReason] = useState({});
   const rows = data || [];
   if (error) return <div className="field-hint">⚠️ Demandes de modification : {String(error)}</div>;
-  if (!rows.length) return null;
+  if (!rows.length) return (
+    <div className="mp-section" style={{ marginBottom: 12 }}>
+      <strong style={{ fontSize: 15 }}>✏️ Demandes de modification</strong>
+      <span className="field-hint">Aucune demande en attente. Quand le responsable d'une chaîne demandera à changer le nom, la description, le logo ou la couverture, elle apparaîtra ici pour que vous l'acceptiez ou la refusiez.</span>
+    </div>
+  );
 
   const decide = (r, approve) => {
     if (!allowed) return deny("PDG");
