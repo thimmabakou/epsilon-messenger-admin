@@ -7,6 +7,8 @@ import { useRef, useState } from "react";
 import { supabase, q } from "../lib/supabase";
 import { useAdmin, useLoad, Loading } from "../lib/admin";
 import PrivateCodes, { CodesRegistry } from "../components/PrivateCodes";
+import PaintText from "../components/PaintText";
+import { colsFromSegs, segsFromCols, resizeCols } from "../lib/brand";
 import ChannelRequests from "../components/ChannelRequests";
 import { COUNTRIES, dateOnly, fmt, fullName } from "../lib/format";
 import { uploadMusicFile } from "../lib/files";
@@ -91,7 +93,14 @@ export default function Channels() {
     if (!c) return;
     if (name.trim().length < 2) return act(async () => { throw new Error("Le nom de la chaîne doit avoir au moins 2 lettres."); });
     protect(`Modifier la chaîne « ${c.name} »`, () => act(async () => {
-      const patch = { name: name.trim(), description: description.trim() || null };
+      const e = chEdit;
+      const patch = {
+        name: name.trim(), description: description.trim() || null,
+        name_segs: segsFromCols(name.trim(), resizeCols(name.trim(), e.nameCols)),
+        subtitle: e.subtitle.trim() || null,
+        sub_segs: e.subtitle.trim() ? segsFromCols(e.subtitle.trim(), resizeCols(e.subtitle.trim(), e.subCols)) : null,
+        logo_zoom: e.zoomOn ? Number(e.zoom) : null, logo_x: e.zoomOn ? Number(e.x) : null, logo_y: e.zoomOn ? Number(e.y) : null,
+      };
       if (logo) patch.logo_url = await uploadMusicFile(logo, "tv-logos");
       if (cover) patch.cover_url = await uploadMusicFile(cover, "tv-logos");
       await q(supabase.from("tv_channels").update(patch).eq("id", c.id));
@@ -269,7 +278,9 @@ export default function Channels() {
                 const list = await q(supabase.from("tv_payments").select("*").eq("channel_id", c.id).order("created_at"));
                 await printContract(c, list, { plans: PLANS, pricePerMinute: PRICE_PER_MINUTE, studioPrice: STUDIO_PRICE, storagePriceGb: STORAGE_PRICE_GB });
               })}>📄 Contrat d'abonnement</button>
-              <button className="action-button neutral" onClick={() => (allowed ? setChEdit(chEdit?.c.id === c.id ? null : { c, name: c.name || "", description: c.description || "", logo: null, cover: null }) : deny("PDG"))}>✏️ Modifier la chaîne</button>
+              <button className="action-button neutral" onClick={() => (allowed ? setChEdit(chEdit?.c.id === c.id ? null : { c, name: c.name || "", description: c.description || "", logo: null, cover: null, logoUrl: null,
+                nameCols: colsFromSegs(c.name_segs, c.name || ""), subtitle: c.subtitle || "", subCols: colsFromSegs(c.sub_segs, c.subtitle || ""),
+                brushN: "#0B8F5A", brushS: "#0B8F5A", zoomOn: c.logo_zoom != null || c.logo_x != null, zoom: c.logo_zoom ?? 1, x: c.logo_x ?? 0, y: c.logo_y ?? 0 }) : deny("PDG"))}>✏️ Modifier la chaîne</button>
               <button className="action-button neutral" onClick={() => (allowed ? setOwnerEdit(ownerEdit?.c.id === c.id ? null : { c, phone: "" }) : deny("PDG"))}>👤 Changer de responsable</button>
               <button className="action-button neutral" onClick={() => setNo(c)}>🔢 Numéro de canal</button>
               <button className="action-button neutral" onClick={() => togglePause(c)}>{c.status === "active" ? "⏸ Pause" : "▶ Reprendre"}</button>
@@ -280,12 +291,60 @@ export default function Channels() {
               <div className="ver-form" style={{ gridColumn: "1 / -1", width: "100%", marginTop: 8 }}>
                 <strong style={{ fontSize: 14 }}>Modifier « {c.name} »</strong>
                 <span className="field-hint">Nom, présentation, logo et image de couverture. Le changement est visible tout de suite dans l'application.</span>
-                <input placeholder="Nom de la chaîne" value={chEdit.name} maxLength={60} onChange={(e) => setChEdit({ ...chEdit, name: e.target.value })} autoComplete="off" />
+                <input placeholder="Nom de la chaîne" value={chEdit.name} maxLength={60} onChange={(e) => setChEdit({ ...chEdit, name: e.target.value, nameCols: resizeCols(e.target.value, chEdit.nameCols) })} autoComplete="off" />
                 <textarea placeholder="Présentation / slogan" rows={3} value={chEdit.description} maxLength={400} onChange={(e) => setChEdit({ ...chEdit, description: e.target.value })} />
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                  {(chEdit.logo ? URL.createObjectURL(chEdit.logo) : c.logo_url) && <img src={chEdit.logo ? URL.createObjectURL(chEdit.logo) : c.logo_url} alt="" style={{ width: 56, height: 56, objectFit: "cover", borderRadius: 10 }} />}
                   <button className="action-button neutral" onClick={() => editLogoIn.current?.click()}>🖼️ {chEdit.logo ? chEdit.logo.name : "Changer le logo"}</button>
-                  <input ref={editLogoIn} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { setChEdit({ ...chEdit, logo: e.target.files?.[0] || null }); e.target.value = ""; }} />
+                  <input ref={editLogoIn} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0] || null; setChEdit({ ...chEdit, logo: f, logoUrl: f ? URL.createObjectURL(f) : null }); e.target.value = ""; }} />
+                </div>
+                <strong style={{ fontSize: 13, marginTop: 6 }}>Couleurs du nom</strong>
+                <span className="field-hint">Choisissez une couleur, puis touchez les lettres à colorier.</span>
+                <PaintText text={chEdit.name.trim()} cols={resizeCols(chEdit.name.trim(), chEdit.nameCols)} setCols={(v) => setChEdit({ ...chEdit, nameCols: v })} brush={chEdit.brushN} setBrush={(v) => setChEdit({ ...chEdit, brushN: v })} />
+                <strong style={{ fontSize: 13, marginTop: 6 }}>Texte sous le nom</strong>
+                <span className="field-hint">Exemple : « Congo Marché Dominial — Canal Moderne de Diffusion ». Laissez vide pour ne rien afficher.</span>
+                <input placeholder="Texte sous le nom" value={chEdit.subtitle} maxLength={90} onChange={(e) => setChEdit({ ...chEdit, subtitle: e.target.value, subCols: resizeCols(e.target.value, chEdit.subCols) })} autoComplete="off" />
+                {chEdit.subtitle.trim() && <PaintText text={chEdit.subtitle.trim()} cols={resizeCols(chEdit.subtitle.trim(), chEdit.subCols)} setCols={(v) => setChEdit({ ...chEdit, subCols: v })} brush={chEdit.brushS} setBrush={(v) => setChEdit({ ...chEdit, brushS: v })} />}
+                <strong style={{ fontSize: 13, marginTop: 6 }}>Taille du logo (zoom)</strong>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
+                  <input type="checkbox" checked={chEdit.zoomOn} onChange={(e) => setChEdit({ ...chEdit, zoomOn: e.target.checked })} /> Régler le zoom du logo
+                </label>
+                {chEdit.zoomOn && (
+                  <div style={{ display: "grid", gap: 8 }}>
+                    <span className="field-hint">Le logo entier est affiché à zoom 1. Agrandissez-le pour qu'il soit plus visible sur téléphone, puis déplacez-le.</span>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, zoom: Math.max(0.5, +(chEdit.zoom - 0.1).toFixed(2)) })}>➖</button>
+                      <input type="range" min="0.5" max="4" step="0.05" value={chEdit.zoom} onChange={(e) => setChEdit({ ...chEdit, zoom: +e.target.value })} style={{ flex: 1 }} />
+                      <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, zoom: Math.min(4, +(+chEdit.zoom + 0.1).toFixed(2)) })}>➕</button>
+                      <b style={{ minWidth: 44, textAlign: "right" }}>×{Number(chEdit.zoom).toFixed(2)}</b>
+                    </div>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                      <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, x: Math.max(-100, chEdit.x - 5) })}>⬅️</button>
+                      <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, x: Math.min(100, chEdit.x + 5) })}>➡️</button>
+                      <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, y: Math.max(-100, chEdit.y - 5) })}>⬆️</button>
+                      <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, y: Math.min(100, chEdit.y + 5) })}>⬇️</button>
+                      <button type="button" className="action-button neutral" onClick={() => setChEdit({ ...chEdit, zoom: 1, x: 0, y: 0 })}>↺ Remettre</button>
+                    </div>
+                  </div>
+                )}
+                <strong style={{ fontSize: 13, marginTop: 6 }}>Aperçu (comme dans l'application)</strong>
+                <div style={{ display: "flex", gap: 12, alignItems: "center", background: "#fff", border: "1px solid #dfe2ec", borderRadius: 12, padding: 12 }}>
+                  {(chEdit.logoUrl || c.logo_url) ? (
+                    <span style={{ width: 72, height: 72, borderRadius: 14, overflow: "hidden", background: "#fff", flexShrink: 0, border: "1px solid #dfe2ec", display: "block" }}>
+                      <img src={chEdit.logoUrl || c.logo_url} alt="" style={chEdit.zoomOn
+                        ? { width: "100%", height: "100%", objectFit: "contain", display: "block", transform: `translate(${chEdit.x}%, ${chEdit.y}%) scale(${chEdit.zoom})` }
+                        : { width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                    </span>
+                  ) : <span style={{ width: 72, height: 72, borderRadius: 14, background: "#eee", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28 }}>📺</span>}
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 18, fontWeight: 800 }}>
+                      {(segsFromCols(chEdit.name.trim(), resizeCols(chEdit.name.trim(), chEdit.nameCols)) || [{ t: chEdit.name.trim(), c: null }]).map((g, i) => <span key={i} style={g.c ? { color: g.c } : undefined}>{g.t}</span>)}
+                    </div>
+                    {chEdit.subtitle.trim() && (
+                      <div style={{ fontSize: 13, fontWeight: 700 }}>
+                        {(segsFromCols(chEdit.subtitle.trim(), resizeCols(chEdit.subtitle.trim(), chEdit.subCols)) || [{ t: chEdit.subtitle.trim(), c: null }]).map((g, i) => <span key={i} style={g.c ? { color: g.c } : undefined}>{g.t}</span>)}
+                      </div>
+                    )}
+                  </div>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                   {(chEdit.cover ? URL.createObjectURL(chEdit.cover) : c.cover_url) && <img src={chEdit.cover ? URL.createObjectURL(chEdit.cover) : c.cover_url} alt="" style={{ width: 104, height: 56, objectFit: "cover", borderRadius: 8 }} />}
