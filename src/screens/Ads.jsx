@@ -133,6 +133,7 @@ export default function Ads() {
           <div className="music-main">
             <strong>{a.shop?.name || "Boutique inconnue"}{a.product ? ` — ${a.product.name}` : " — toute la boutique"}</strong>
             <span className="field-hint">Commerçant : {a.owner ? `${fullName(a.owner)} (${a.owner.phone || "—"})` : "—"}</span>
+            <span className="field-hint">Zone de diffusion : <b>{({ national: "📍 Nationale (pays de la boutique)", regional: "🌍 Régionale (pays voisins de la région)", international: "🌐 Internationale (tout le monde)" })[a.audience] || "🌐 Internationale (tout le monde)"}</b></span>
             <span className="field-hint">{a.days} jours · <b>{fmt(a.price_fcfa)} FCFA</b> · code du commerçant <b>{a.pay_ref}</b> · demandé le {dateOnly(a.created_at)}</span>
             {a.caption && <span className="field-hint">Texte : « {a.caption} »</span>}
             {a.status === "active" && <span className="field-hint">{tab === "active" ? `En ligne jusqu'au ${dateOnly(a.ends_at)}` : `Terminée le ${dateOnly(a.ends_at)}`} · {fmt(a.views)} vues · {fmt(a.clicks)} touches</span>}

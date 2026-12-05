@@ -506,16 +506,18 @@ export const HELP_SHEETS = [
     title: "Faire une publicité dans Epsilon Market",
     who: "Propriétaires de boutique",
     intro:
-      "La publicité met une boutique ou un produit tout en haut de l'onglet Boutiques, vu par tous les utilisateurs. Chacun voit les publicités dans un ordre différent, pour que tout le monde ait sa chance.",
+      "La publicité met une boutique ou un produit tout en haut de l'onglet Boutiques. Le commerçant choisit qui la voit : nationale (clients de son pays), régionale (son pays et les pays voisins de la région, ex. Brazzaville et Kinshasa) ou internationale (tout le monde). Chacun voit les publicités dans un ordre différent, pour que tout le monde ait sa chance.",
     prices: [
       ["2 jours", "500 FCFA"],
       ["5 jours", "1 000 FCFA"],
       ["7 jours (1 semaine)", "1 500 FCFA"],
+      ["🌐 Internationale : 7 jours (1 semaine)", "2 500 FCFA"],
     ],
     steps: [
       { t: "Ouvrir le formulaire", d: "Dans sa boutique : ⋮ → « Faire une publicité ». On le trouve aussi en touchant le cadre « 📣 Votre publicité ici » en haut de l'onglet Boutiques (quand il est libre)." },
       { t: "Choisir ce qu'on met en avant", d: "Toute la boutique, ou un produit précis." },
       { t: "Choisir le visuel", d: "Soit une vidéo de 30 secondes au maximum, soit de 1 à 5 images qui défilent (un diaporama de 30 secondes en tout). Si la vidéo est plus longue, l'application propose de garder les 30 premières secondes, celles du milieu ou les dernières. Ajouter un court texte si on veut." },
+      { t: "Choisir la zone de diffusion", d: "📍 Nationale : clients du pays de la boutique seulement. 🌍 Régionale : le pays de la boutique et les pays voisins de la région (Afrique centrale : Congo, RDC, Gabon, Cameroun, Tchad… ; Afrique de l'Ouest : Sénégal, Côte d'Ivoire, Mali…). 🌐 Internationale : tout le monde, partout. Nationale et régionale : 2 jours (500 FCFA), 5 jours (1 000 FCFA) ou 1 semaine (1 500 FCFA). Internationale : 1 semaine seulement, 2 500 FCFA." },
       { t: "Choisir la durée", d: "2 jours, 5 jours ou 1 semaine. Le prix s'affiche." },
       { t: "Payer", d: "Envoyer le montant par MTN Mobile Money ou Airtel Money à l'un des numéros d'Epsilon affichés, puis recopier la référence du SMS de confirmation." },
       { t: "Envoyer la demande", d: "Touchez Envoyer. L'application prépare et allège la vidéo avant l'envoi (cela prend environ le temps de la vidéo) : il faut garder l'application ouverte pendant ce temps." },
@@ -529,6 +531,7 @@ export const HELP_SHEETS = [
     ],
     problems: [
       { q: "« Ma publicité n'est pas encore en ligne. »", a: "Elle attend la validation du PDG. Vérifier dans le site (Publicités → en attente) que le paiement correspond bien à la référence." },
+      { q: "« Mes clients d'un autre pays ne voient pas ma publicité. »", a: "Vérifier la zone choisie (Publicités → la demande : « Zone de diffusion »). Une publicité nationale n'est vue que dans le pays de la boutique ; pour toucher les pays voisins il faut une publicité régionale, et pour le monde entier une publicité internationale. Le pays d'un client se lit dans sa ville, sinon dans l'indicatif de son numéro." },
       { q: "« L'envoi de la vidéo reste bloqué. »", a: "Réseau faible ou application fermée pendant la préparation. Recommencer avec l'application ouverte, ou choisir des images à la place." },
     ],
   },
