@@ -220,16 +220,16 @@ export const HELP_SHEETS = [
     title: "Portée des produits et sponsoring",
     who: "Propriétaires de boutique",
     intro:
-      "Chaque produit est montré en priorité aux clients proches : à 100 km autour de la ville de la boutique. Les clients plus loin le voient aussi, mais plus bas dans le fil. Pour toucher plus loin, le vendeur peut sponsoriser un produit : sa portée est multipliée par 4 (400 km) pendant 7 jours. Exemple : un produit de Pointe-Noire sponsorisé est montré en priorité jusqu'à Dolisie, Sibiti et Brazzaville.",
+      "Chaque produit est montré en priorité aux clients proches : à 100 km autour de la ville de la boutique. Les clients plus loin le voient aussi, mais plus bas dans le fil. Pour toucher plus loin, le vendeur peut sponsoriser un produit : sa portée est multipliée par 4 (400 km) pendant 2 jours (200 FCFA) ou 1 semaine (500 FCFA). Exemple : un produit de Pointe-Noire sponsorisé est montré en priorité jusqu'à Dolisie, Sibiti et Brazzaville.",
     prices: [
       ["Portée normale (comprise dans l'abonnement)", "100 km autour de la ville"],
-      ["Sponsoring d'un produit : portée ×4 (400 km) pendant 7 jours", "200 FCFA"],
+      ["Sponsoring d'un produit : portée ×4 (400 km) pendant 2 jours", "200 FCFA"], ["Sponsoring d'un produit : portée ×4 (400 km) pendant 1 semaine", "500 FCFA"],
     ],
     steps: [
       { t: "Bien choisir la ville de la boutique", d: "Menu ⋮ de la boutique → « Modifier la boutique » → Ville : choisir une ville de la liste proposée (exemple : Brazzaville, Pointe-Noire, Dolisie). Une ville non reconnue empêche le calcul de la distance : le produit est alors montré partout, sans priorité." },
       { t: "Ouvrir le produit à sponsoriser", d: "Menu ⋮ → « Mes produits » → toucher le produit. Descendre jusqu'au cadre « 📍 Portée du produit »." },
-      { t: "Payer le sponsoring", d: "Touchez « Sponsoriser ce produit ». Envoyez 200 FCFA à l'un des numéros MTN Mobile Money ou Airtel Money d'Epsilon affichés, puis recopiez la référence du SMS de confirmation et touchez « J'ai payé »." },
-      { t: "Attendre la validation", d: "L'équipe Epsilon vérifie le code (site : Paiements boutiques). Dès la validation, le produit porte la mention « 🚀 Sponsorisé » et touche les clients à 400 km pendant 7 jours. On peut prolonger de 7 jours à tout moment." },
+      { t: "Payer le sponsoring", d: "Touchez « Sponsoriser ce produit », choisissez 2 jours (200 FCFA · 0,50 $ · 0,50 € · 1 000 FC) ou 1 semaine (500 FCFA · 1 $ · 1 € · 2 500 FC). Envoyez le montant à l'un des numéros MTN Mobile Money ou Airtel Money d'Epsilon affichés, puis recopiez la référence du SMS de confirmation et touchez « J'ai payé »." },
+      { t: "Attendre la validation", d: "L'équipe Epsilon vérifie le code (site : Paiements boutiques). Dès la validation, le produit porte la mention « 🚀 Sponsorisé » et touche les clients à 400 km pendant la durée payée (2 jours ou 1 semaine). On peut prolonger à tout moment avec « Prolonger le sponsoring »." },
     ],
     tips: [
       "Le sponsoring se paie produit par produit : on choisit ceux qu'on veut vendre plus vite.",
@@ -339,7 +339,7 @@ export const HELP_SHEETS = [
       "Epsilon est ouvert dans 14 pays : Congo, RDC, Sénégal, Mali, Burkina Faso, Niger, Côte d'Ivoire, Cameroun, Bénin, Tchad, Gabon, France, Belgique, États-Unis / Canada. Chaque boutique choisit sa monnaie ; chaque client voit les prix dans la sienne, convertis au taux du jour. Les prix fixés par les vendeurs ne changent jamais tout seuls.",
     prices: [
       ["Franc CFA (zone CFA)", "fixe : 1 € = 655,957 francs CFA"],
-      ["Franc congolais, dollar US, dollar canadien", "taux du jour, mis à jour chaque jour"],
+      ["Franc congolais, dollar US, dollar canadien", "taux du jour, seulement pour l'équivalent « ≈ » des prix des boutiques"], ["Tarifs d'Epsilon (abonnements, publicités, sponsoring, TV, Business)", "prix fixes dans chaque monnaie, réglés par le PDG (site → Tarifs) ; ils ne suivent pas le cours du jour"],
     ],
     steps: [
       { t: "S'inscrire depuis un autre pays", d: "Sur l'écran d'inscription, toucher le drapeau 🇨🇬 +242 à côté du numéro et choisir son pays. Le code arrive par e-mail, gratuitement, dans tous les pays." },
@@ -348,7 +348,7 @@ export const HELP_SHEETS = [
       { t: "Changer la monnaie d'affichage", d: "Paramètres → « 💱 Monnaie des prix » : choisir une autre monnaie (ex. un Congolais en France qui veut voir en euros, un Canadien en dollars canadiens), ou « Celle de mon pays »." },
     ],
     tips: [
-      "Les tarifs d'Epsilon (abonnement, sponsoring, publicités, chaînes TV) sont en FCFA ; un vendeur étranger voit l'équivalent dans sa monnaie.",
+      "Les tarifs d'Epsilon (abonnement, sponsoring, publicités, chaînes TV, Business) ont un prix fixe dans chaque monnaie : FCFA, franc congolais, euro, dollar américain, dollar canadien. Chacun les voit dans la monnaie de son pays, reconnue par l'indicatif de son numéro (+1 : dollars canadiens si le numéro est canadien, ex. 514, 416, 604). Ces prix ne bougent pas avec le cours du jour ; seul le PDG les change (site → Tarifs). La conversion se fait à la banque ou chez l'opérateur au moment du paiement.",
       "Dans le Service client, « 📘 Envoyer une fiche » convertit automatiquement les montants dans la monnaie du pays du client.",
     ],
     problems: [

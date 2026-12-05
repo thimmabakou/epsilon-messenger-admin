@@ -11,7 +11,7 @@ import PayCodeCheck from "../components/PayCodeCheck";
 import { printReport, money, dayTime } from "../lib/printDoc";
 
 const TABS = [["en_attente", "En attente"], ["validee", "Validés"], ["refusee", "Refusés"]];
-const KIND = { ouverture: "Ouverture", mensuel: "Mois", sponsor: "🚀 Sponsoring d'un produit (7 jours, portée ×4)" };
+const KIND = { ouverture: "Ouverture", mensuel: "Mois", sponsor: "🚀 Sponsoring d'un produit (portée ×4)" };
 const PLAN = { basic: "Standard", pro: "Pro ⭐" };
 
 export default function ShopPayments() {
@@ -76,7 +76,7 @@ export default function ShopPayments() {
           <div className="music-main">
             <strong>{p.shop?.name || "Boutique supprimée"}{p.shop?.city ? ` · ${p.shop.city}` : ""}</strong>
             <span className="field-hint">Commerçant : {p.owner ? `${fullName(p.owner)} (${p.owner.phone || "—"})` : "—"}</span>
-            <span className="field-hint">{KIND[p.kind] || p.kind}{p.kind !== "sponsor" && <> · formule {PLAN[p.plan] || p.plan}</>} · <b>{fmt(p.amount_fcfa)} FCFA</b></span>
+            <span className="field-hint">{KIND[p.kind] || p.kind}{p.kind === "sponsor" && <> · <b>{(p.boost_days || 7) === 2 ? "2 jours" : "1 semaine"}</b></>}{p.kind !== "sponsor" && <> · formule {PLAN[p.plan] || p.plan}</>} · <b>{fmt(p.amount_fcfa)} FCFA</b></span>
             {p.kind === "sponsor" && <span className="field-hint">Produit : <b>{p.product?.name || "produit supprimé"}</b>{p.product?.boost_until && new Date(p.product.boost_until) > new Date() ? ` · déjà sponsorisé jusqu'au ${dateOnly(p.product.boost_until)}` : ""}</span>}
             <span className="field-hint">Code du commerçant : <b style={{ fontSize: 15 }}>{p.pay_ref}</b> · déclaré le {dateTime(p.created_at)}</span>
             {p.shop?.paid_until && <span className="field-hint">Abonnement actuel jusqu'au {dateOnly(p.shop.paid_until)}</span>}
