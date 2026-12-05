@@ -53,6 +53,8 @@ Les prix en vigueur sont toujours affichés dans l'application avant le paiement
 7. ÉQUIPE, POUVOIRS ET SUCCESSION
 • Les pouvoirs appartiennent au poste le plus élevé de l'organigramme (le dirigeant), et non à la personne qui a créé le compte. Le dirigeant est responsable de l'attribution des postes, des pouvoirs et des accès.
 • Le plan de succession (intérim, successeurs, règles du conseil de direction) est choisi par le dirigeant. Epsilon peut, sur présentation de pièces justificatives (par exemple un acte de décès), confirmer une succession sans attendre le délai prévu. Epsilon n'est pas juge des conflits internes à l'Entreprise.
+• Journal d'activité et alertes de sécurité : Epsilon Business tient un journal qui note qui a fait quoi et quand (nom de la personne, type d'action, titre de l'élément concerné, jamais son contenu) pour les éléments importants de l'Entreprise (factures, comptabilité, paie, personnel, documents, organisation). Ce journal est visible uniquement par le dirigeant, ne peut être modifié par personne et est conservé [6] mois, puis effacé automatiquement. Le dirigeant reçoit des alertes dans sa discussion « Epsilon Secure » en cas d'action inhabituelle (par exemple suppression en masse). L'Entreprise est responsable d'informer ses salariés de l'existence de ce journal. [À FAIRE RELIRE PAR UN JURISTE]
+• Sauvegardes : Epsilon copie automatiquement les données de l'Entreprise chaque nuit et conserve les 14 dernières copies automatiques. Le dirigeant peut faire des copies à la demande, les télécharger et récupérer des données. Le dirigeant est responsable de la garde du fichier téléchargé, qui contient toutes les données de l'Entreprise (paie comprise).
 
 8. DOCUMENTS OFFICIELS ET BADGE DE CERTIFICATION
 • Le dépôt de documents officiels est facultatif. Le badge « ✔ Papiers vérifiés par Epsilon » n'est accordé qu'après vérification des documents exigés par la législation du pays de l'Entreprise.
@@ -172,9 +174,11 @@ Nous ne vendons jamais vos données personnelles.
 • Statuts : 24 heures. Messages et fichiers : jusqu'à leur suppression par vous ou par la suppression du compte.
 • Paiements, commandes et grand livre du paiement sécurisé : [5 à 10] ans, pour les obligations comptables et les litiges. [À CONFIRMER]
 • Enregistrements d'appels du Service client : [6] mois. Journaux techniques : quelques jours à quelques semaines.
+• Epsilon Business — journal d'activité (qui a fait quoi et quand ; jamais le contenu) et alertes de sécurité : [6] mois, puis effacés automatiquement. Le journal n'est visible que par le dirigeant de l'entreprise.
+• Epsilon Business — sauvegardes de l'entreprise : les 14 dernières copies automatiques (une par nuit) ; les copies faites à la demande restent jusqu'à leur suppression par le dirigeant.
 
 6. SÉCURITÉ
-Chiffrement des connexions, chiffrement de bout en bout des messages lorsqu'il est activé, accès de l'équipe limité par permissions et validés par double authentification, double vérification des codes de paiement, journal de sécurité. En cas de violation de données, nous informons l'autorité compétente dans les 72 heures et les personnes concernées si le risque est important.
+Chiffrement des connexions, chiffrement de bout en bout des messages lorsqu'il est activé, accès de l'équipe limité par permissions et validés par double authentification, double vérification des codes de paiement, journal de sécurité. Dans Epsilon Business, un journal d'activité et des alertes « Epsilon Secure » permettent au dirigeant de repérer toute action inhabituelle, et des sauvegardes automatiques permettent de récupérer les données. En cas de violation de données, nous informons l'autorité compétente dans les 72 heures et les personnes concernées si le risque est important.
 
 7. VOS DROITS
 Vous pouvez à tout moment : accéder à vos données, les faire corriger, demander leur suppression, vous opposer à certains usages (dont la publicité personnalisée) et retirer votre consentement. Écrivez au Service client : nous répondons dans un délai d'un mois. Vous pouvez aussi saisir la Commission nationale de protection des données à caractère personnel lorsqu'elle sera en place.
