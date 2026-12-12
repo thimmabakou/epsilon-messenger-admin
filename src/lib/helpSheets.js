@@ -427,6 +427,7 @@ export const HELP_SHEETS = [
     tips: [
       "Un message commencé et pas envoyé est gardé (brouillon), même si on quitte l'application.",
       "Archiver ou supprimer une discussion ne prévient pas l'autre personne.",
+      "En ouvrant une discussion, on arrive directement sur le DERNIER message (comme sur WhatsApp), et l'écran reste en bas pendant que les photos se chargent. Pour lire plus haut, faire glisser vers le bas avec le doigt : tant qu'on lit plus haut, un nouveau message ne fait plus bouger l'écran (la flèche ⌄ en bas à droite affiche le nombre de nouveaux messages et ramène en bas).",
       "Pour un statut, un profil ou un produit : toucher « ⋮ » puis « Signaler ».",
       "Le fond d'écran des discussions se change dans Paramètres → « Fond d'écran des discussions ».",
     ],
