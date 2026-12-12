@@ -65,6 +65,7 @@ export const HELP_SHEETS = [
     ],
     tips: [
       "20 statuts en ligne au maximum en même temps. Si la personne est à la limite, elle doit attendre qu'un ancien disparaisse ou en supprimer un.",
+      "Un statut dure 24 heures. Ensuite il est EFFACÉ pour de bon : le statut, ses vues, réactions, réponses et « j'aime », ainsi que ses fichiers (photo, vidéo, musique choisie dans le téléphone) sont retirés du stockage d'Epsilon (nettoyage automatique toutes les heures). Un fichier encore utilisé par un statut republié en ligne est gardé jusqu'à la fin de ce statut ; les musiques de la bibliothèque d'Epsilon ne sont jamais effacées. Pour garder un statut, il faut le télécharger avant (si son auteur l'autorise).",
       "Une vidéo de plus de 5 minutes est coupée toute seule en plusieurs statuts de 5 minutes, qui se suivent.",
       "Une vidéo ne doit pas dépasser 50 Mo. Si elle est trop lourde : la filmer plus courte, ou en qualité plus basse dans l'appareil photo du téléphone.",
       "Pour regarder un statut : toucher à droite pour avancer, à gauche pour reculer, et garder le doigt posé pour mettre en pause. Quand on écrit une réponse, le statut se met en pause tout seul.",
