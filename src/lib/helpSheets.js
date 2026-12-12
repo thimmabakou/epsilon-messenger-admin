@@ -429,6 +429,7 @@ export const HELP_SHEETS = [
     tips: [
       "Un message commencé et pas envoyé est gardé (brouillon), même si on quitte l'application.",
       "Archiver ou supprimer une discussion ne prévient pas l'autre personne.",
+      "Garder le doigt appuyé ne surligne plus le texte (comme sur WhatsApp) : il ouvre le menu de ce qu'on a touché (discussion : archiver, supprimer ; message : répondre, transférer, COPIER, modifier, supprimer ; appel : supprimer). Pour copier un message, doigt posé sur le message → « Copier ». Dans la discussion Service client, une réponse d'Epsilon IA ou de l'équipe se copie de la même façon. Pour copier le texte d'un statut ou sa légende : bouton « 📋 Copier » en bas du statut. On peut toujours sélectionner du texte en écrivant (case de message, Redac.cg) ; sur ordinateur, la souris peut encore surligner le texte des messages.",
       "En ouvrant une discussion, on arrive directement sur le DERNIER message (comme sur WhatsApp), et l'écran reste en bas pendant que les photos se chargent. Pour lire plus haut, faire glisser vers le bas avec le doigt : tant qu'on lit plus haut, un nouveau message ne fait plus bouger l'écran (la flèche ⌄ en bas à droite affiche le nombre de nouveaux messages et ramène en bas).",
       "Pour un statut, un profil ou un produit : toucher « ⋮ » puis « Signaler ».",
       "Le fond d'écran des discussions se change dans Paramètres → « Fond d'écran des discussions ».",
