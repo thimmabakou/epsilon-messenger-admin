@@ -19,7 +19,14 @@ import { printChannelList, printCodesRegistry, printPayments, printReceipt, prin
 export const PRICE_PER_MINUTE = 1.2; // FCFA par minute regardée
 export const STUDIO_PRICE = 10000;   // Epsilon TV Studio (site de gestion des chaînes) : FCFA par mois (validé le 16/10/2026)
 const priceOf = (minutes) => Math.round((Number(minutes) || 0) * PRICE_PER_MINUTE);
-export const PLANS = {
+export // Qualité des directs (fichier SQL 213) — coût estimé du relais Cloudflare par minute regardée par un spectateur
+const LIVE_Q = {
+  240: { name: "240p (léger)", cost: "0,05", hour: "160 Mo" },
+  480: { name: "480p (standard)", cost: "0,15", hour: "300 Mo" },
+  720: { name: "720p (HD)", cost: "0,40", hour: "800 Mo" },
+  1080: { name: "1080p (Full HD)", cost: "0,80", hour: "1,6 Go" },
+};
+const PLANS = {
   bronze: { label: "Bronze", price: 24000, minutes: 21000, gb: 10 },
   argent: { label: "Argent", price: 120000, minutes: 110000, gb: 30 },
   platine: { label: "Platine", price: 300000, minutes: 287500, gb: 60 }, // fichier SQL 45
@@ -198,6 +205,13 @@ export default function Channels() {
   const togglePause = (c) => protect(c.status === "active" ? `Mettre « ${c.name} » en pause` : `Remettre « ${c.name} » en service`,
     () => act(() => q(supabase.from("tv_channels").update({ status: c.status === "active" ? "paused" : "active" }).eq("id", c.id)),
       c.status === "active" ? "⏸ Chaîne en pause (invisible)." : "▶ Chaîne remise en service."));
+  // Qualité du direct (fichier SQL 213) : choisie par le PDG pour chaque chaîne, avec le code PDG
+  const [qEdit, setQEdit] = useState(null); // la chaîne dont on choisit la qualité
+  const setQuality = (c, v) => protect(`Diffuser les directs de « ${c.name} » en ${v}p`, () => act(async () => {
+    const { error: e } = await supabase.from("tv_channels").update({ live_quality: v }).eq("id", c.id);
+    if (e) throw new Error(/live_quality/.test(e.message) ? "Exécutez d'abord le fichier SQL 213 (qualité du direct) dans Supabase." : e.message);
+    setQEdit(null);
+  }, `🎥 « ${c.name} » diffuse maintenant ses directs en ${v}p.`));
   // Numéro de canal (fichier SQL 49) : le PDG peut le changer s'il est libre
   const setNo = (c) => {
     const v = window.prompt(`Numéro de canal pour « ${c.name} »`, c.channel_no ?? "");
@@ -265,6 +279,7 @@ export default function Channels() {
               <span className="field-hint">🖥️ Epsilon TV Studio : {c.studio_until && new Date(c.studio_until) > new Date() ? `actif jusqu'au ${dateOnly(c.studio_until)}` : "non abonné (gestion depuis le téléphone seulement)"}</span>
               <span className="field-hint">Minutes : {fmt(used)} / {fmt(quota)}{quota ? ` (${Math.round((used / quota) * 100)} %)` : ""}</span>
               {(c.ticker || []).length > 0 && <span className="field-hint">📰 Bandeaux{c.ticker_on === false ? " (masqués)" : ""} : {c.ticker.join(" • ")}</span>}
+              <span className="field-hint">🎥 Qualité des directs : <b>{LIVE_Q[c.live_quality || 480]?.name || `${c.live_quality}p`}</b></span>
               <span className="field-hint">Espace vidéos : {(PLANS[c.plan]?.gb || 0) + Number(c.storage_extra_gb || 0)} Go{Number(c.storage_extra_gb || 0) ? ` (dont ${c.storage_extra_gb} Go en plus)` : ""}</span>
             </div>
             <div className="mp-actions" style={{ flexDirection: "column", alignItems: "stretch" }}>
@@ -286,6 +301,7 @@ export default function Channels() {
                 bugOn: c.bug_size != null || c.bug_zoom != null, bugSize: c.bug_size ?? 36, bugZoom: c.bug_zoom ?? 1, bugX: c.bug_x ?? 0, bugY: c.bug_y ?? 0 }) : deny("PDG"))}>✏️ Modifier la chaîne</button>
               <button className="action-button neutral" onClick={() => (allowed ? setOwnerEdit(ownerEdit?.c.id === c.id ? null : { c, phone: "" }) : deny("PDG"))}>👤 Changer de responsable</button>
               <button className="action-button neutral" onClick={() => setNo(c)}>🔢 Numéro de canal</button>
+              <button className="action-button neutral" onClick={() => (allowed ? setQEdit(qEdit?.id === c.id ? null : c) : deny("PDG"))}>🎥 Qualité du direct</button>
               <button className="action-button neutral" onClick={() => togglePause(c)}>{c.status === "active" ? "⏸ Pause" : "▶ Reprendre"}</button>
               {(c.ticker || []).length > 0 && <button className="action-button neutral" onClick={() => clearTicker(c)}>🧹 Retirer les bandeaux</button>}
               <button className="action-button danger" onClick={() => remove(c)}>🗑️ Supprimer</button>
@@ -383,6 +399,20 @@ export default function Channels() {
                   <button className="action-button primary" onClick={saveEdit}>💾 Enregistrer (validation PDG)</button>
                   <button className="action-button neutral" onClick={() => setChEdit(null)}>Annuler</button>
                 </div>
+              </div>
+            )}
+            {qEdit?.id === c.id && (
+              <div className="ver-form" style={{ gridColumn: "1 / -1", width: "100%", marginTop: 8 }}>
+                <strong style={{ fontSize: 14 }}>🎥 Qualité des directs de « {c.name} »</strong>
+                <span className="field-hint">Choisie avec la chaîne lors de la négociation. Les spectateurs au réseau faible reçoivent quand même l'image légère (240p). Le coût est celui du relais vidéo Cloudflare (0,05 $ le Go envoyé), par minute regardée par un spectateur.</span>
+                {[240, 480, 720, 1080].map((v) => (
+                  <button key={v} type="button" className={"action-button" + ((c.live_quality || 480) === v ? "" : " neutral")} style={{ textAlign: "left", display: "grid", gap: 2 }}
+                    disabled={(c.live_quality || 480) === v} onClick={() => setQuality(c, v)}>
+                    <b>{LIVE_Q[v].name}{(c.live_quality || 480) === v ? " — actuelle" : ""}</b>
+                    <span style={{ fontSize: 12, fontWeight: 400 }}>Coût Cloudflare ≈ {LIVE_Q[v].cost} FCFA la minute regardée · ≈ {LIVE_Q[v].hour} de données par heure, par spectateur</span>
+                  </button>
+                ))}
+                <button className="action-button neutral" onClick={() => setQEdit(null)}>Fermer</button>
               </div>
             )}
             {ownerEdit?.c.id === c.id && (
