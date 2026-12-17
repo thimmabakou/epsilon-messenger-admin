@@ -62,9 +62,14 @@ export const fullName = (p) => (p ? `${p.first_name || ""} ${p.last_name || ""}`
 // Identifiant court et lisible à partir d'un identifiant technique
 export const shortId = (uuid, prefix = "EM") => (uuid ? `${prefix}-${String(uuid).replace(/-/g, "").slice(0, 6).toUpperCase()}` : "—");
 
-// Pays des comptes (Congo et, depuis octobre 2026, Sénégal et pays de l'AES). Hors Congo, le numéro
-// est enregistré avec son indicatif devant (ex. 221771234567).
-export const COUNTRIES = { "242": ["🇨🇬", "Congo", 9], "221": ["🇸🇳", "Sénégal", 9], "223": ["🇲🇱", "Mali", 8], "226": ["🇧🇫", "Burkina Faso", 8], "227": ["🇳🇪", "Niger", 8] };
+// Pays des comptes (comme src/lib/countries.js de l'application) : [drapeau, nom, chiffres du numéro sans indicatif].
+// Hors Congo, le numéro est enregistré avec son indicatif devant (ex. 221771234567).
+export const COUNTRIES = { "242": ["🇨🇬", "Congo", 9], "229": ["🇧🇯", "Bénin", 10], "226": ["🇧🇫", "Burkina Faso", 8], "237": ["🇨🇲", "Cameroun", 9],
+  "225": ["🇨🇮", "Côte d'Ivoire", 10], "241": ["🇬🇦", "Gabon", 8], "223": ["🇲🇱", "Mali", 8], "227": ["🇳🇪", "Niger", 8], "221": ["🇸🇳", "Sénégal", 9],
+  "235": ["🇹🇩", "Tchad", 8], "243": ["🇨🇩", "RDC", 9], "33": ["🇫🇷", "France", 9], "32": ["🇧🇪", "Belgique", 9], "1": ["🇺🇸", "États-Unis / Canada", 10],
+  // depuis décembre 2026
+  "212": ["🇲🇦", "Maroc", 9], "216": ["🇹🇳", "Tunisie", 8], "213": ["🇩🇿", "Algérie", 9], "250": ["🇷🇼", "Rwanda", 9], "244": ["🇦🇴", "Angola", 9],
+  "27": ["🇿🇦", "Afrique du Sud", 9], "261": ["🇲🇬", "Madagascar", 9], "55": ["🇧🇷", "Brésil", 11], "40": ["🇷🇴", "Roumanie", 9], "7": ["🇷🇺", "Russie", 10] };
 export function ccOfPhone(phone, cc) {
   if (cc && cc !== "242" && COUNTRIES[cc]) return cc;
   const d = String(phone || "").replace(/\D/g, "");
