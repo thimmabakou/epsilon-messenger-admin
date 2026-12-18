@@ -118,12 +118,23 @@ Les ventes se font entre l'acheteur et le vendeur. Epsilon fournit l'outil (bout
 • Le responsable d'une chaîne est seul responsable des programmes, directs, publicités, bandeaux, documents et photos qu'il diffuse, ainsi que de son équipe (régie, journalistes, statistiques).
 • Les minutes de direct et l'espace de stockage dépendent de la formule choisie. Epsilon peut suspendre un direct ou une chaîne qui enfreint la loi ou les Règles de communauté.
 • Epsilon TV Studio (site de gestion et logiciel de montage) est un abonnement distinct.
+• Dépassements : une chaîne peut dépasser le volume de sa formule (minutes regardées, espace de stockage) jusqu'à la limite fixée par Epsilon ; au-delà, le service s'arrête jusqu'à la recharge. Le dépassement est facturé le mois suivant, aux prix affichés dans l'application.
+• Services au coût réel : la conversion de vidéos sur le serveur et la réception du signal d'une chaîne extérieure (RTMP / SRT) sont refacturées à la chaîne au coût réel du prestataire technique, sans marge d'Epsilon, le mois suivant. La chaîne ne paie que ce qu'elle a consommé. L'enregistrement d'un direct que la chaîne choisit de garder compte dans son espace de stockage.
+• Factures : chaque mois, Epsilon publie dans l'application la facture de chaque chaîne (consommation, dépassements, services au coût réel, relevé de compte et moyens de paiement). Elle est payable avec l'abonnement suivant. En cas d'impayé, Epsilon peut suspendre la chaîne.
+
+8 bis. DROITS DE DIFFUSION ENTRE CHAÎNES ET CHAÎNES EXTÉRIEURES
+• Epsilon fournit seulement l'outil technique qui permet à une chaîne de diffuser le direct d'une autre chaîne Epsilon ou une chaîne extérieure. Epsilon n'est pas partie aux accords de droits de diffusion : ces accords (autorisation, durée, prix, territoire, paiement) se concluent directement entre les chaînes, ou entre une chaîne et le titulaire extérieur des droits, sous leur seule responsabilité.
+• La chaîne qui diffuse garantit qu'elle détient tous les droits nécessaires (droits d'auteur, droits voisins, droits sportifs, droits d'image…) pour chaque programme qu'elle diffuse, y compris le direct d'une autre chaîne. Elle le certifie à chaque demande.
+• Epsilon n'est pas responsable de la diffusion d'un programme sans droits (piratage), d'un litige entre chaînes ou avec un titulaire de droits, ni des sommes convenues entre elles. La chaîne qui diffuse sans droits en répond seule et garantit Epsilon contre toute réclamation, action ou condamnation à ce sujet (y compris les frais d'avocat raisonnables).
+• Pour une chaîne extérieure, le contrat de droits doit être déposé dans l'application ; Epsilon peut le vérifier et refuser ou arrêter la diffusion. Cette vérification est une mesure de prudence : elle ne rend pas Epsilon responsable des droits ni de la validité du contrat.
+• Sur simple réclamation d'un titulaire de droits, ou en cas de doute, Epsilon peut couper immédiatement un relais, retirer un contenu ou suspendre la chaîne, sans indemnité. La chaîne qui accorde des droits peut les retirer à tout moment depuis l'application : l'image s'arrête aussitôt chez l'autre chaîne.
 
 9. DISPONIBILITÉ
 Nous faisons notre possible pour qu'Epsilon fonctionne en permanence, mais le service peut être interrompu (maintenance, panne d'Internet ou d'un prestataire, cas de force majeure). Epsilon peut faire évoluer, ajouter ou retirer des fonctions.
 
 10. RESPONSABILITÉ
 • Epsilon n'est pas responsable des contenus publiés par les utilisateurs, ni des produits vendus, ni des échanges entre utilisateurs, sauf faute prouvée de sa part.
+• Epsilon est un hébergeur et un outil technique : chaque chaîne TV répond seule des programmes et des directs qu'elle diffuse, et des droits nécessaires à leur diffusion (voir l'article 8 bis).
 • Epsilon n'est pas responsable des pertes dues à un mauvais usage de votre compte, à un téléphone perdu ou volé, ou à un code partagé.
 • Rien dans ces conditions ne limite les droits que la loi vous accorde et qu'on ne peut pas écarter par contrat.
 
