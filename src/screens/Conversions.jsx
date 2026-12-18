@@ -120,7 +120,7 @@ export default function Conversions() {
           </tbody>
         </table></div>
       )}
-      {pdg && past && rows.length > 0 && <button className="action-button" style={{ marginTop: 10 }} onClick={close}>📨 Clôturer le mois et envoyer les factures</button>}
+      {past && rows.length > 0 && <div className="field-hint" style={{ marginTop: 10 }}>Ces montants sont ajoutés automatiquement à la facture mensuelle de chaque chaîne : menu « 🧾 Factures des chaînes TV ».</div>}
       {!past && rows.length > 0 && <div className="field-hint" style={{ marginTop: 8 }}>Le mois n'est pas terminé : les montants peuvent encore changer. Les factures s'envoient une fois le mois terminé.</div>}
     </section>
 
