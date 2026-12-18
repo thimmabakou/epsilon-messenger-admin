@@ -4,14 +4,14 @@ import { supabase, q, rpc } from "../lib/supabase";
 import { useAdmin, useLoad, Loading } from "../lib/admin";
 import { dateOnly, dateTime, fmt, fullName, statusLabel } from "../lib/format";
 import { History, Note, Pills, ScreenTitle } from "../components/common";
+import { CUR } from "../lib/money";
 
-// Prix dans la monnaie de la boutique (fichier SQL 60) : en euro et en dollar, enregistré en centimes
-const SYM = { XAF: "FCFA", CDF: "FC", EUR: "€", USD: "$ US", CAD: "$ CA" };
+// Prix dans la monnaie de la boutique (fichier SQL 60) : enregistré en unités × 10^décimales (centimes de l'euro, millimes du dinar tunisien…)
 function priceText(p) {
-  const cur = SYM[p.currency] ? p.currency : "XAF";
-  const dec = cur === "EUR" || cur === "USD" || cur === "CAD";
-  const v = dec ? p.price_fcfa / 100 : p.price_fcfa;
-  return `${v.toLocaleString("fr-FR", { minimumFractionDigits: dec && v % 1 ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 })} ${SYM[cur]}`;
+  const cur = CUR[p.currency] ? p.currency : "XAF";
+  const { dec, sym } = CUR[cur];
+  const v = p.price_fcfa / 10 ** dec;
+  return `${v.toLocaleString("fr-FR", { minimumFractionDigits: dec && v % 1 ? dec : 0, maximumFractionDigits: dec })} ${sym}`;
 }
 import SanctionPanel from "../components/SanctionPanel";
 
