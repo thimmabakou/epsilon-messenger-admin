@@ -1,6 +1,6 @@
 // Factures mensuelles des chaînes d'Epsilon TV (fichier SQL 219, décision du PDG du 18/12/2026).
 // 1) « Préparer les factures » d'un mois terminé : un brouillon par chaîne, avec tout ce qu'elle a consommé —
-//    dépassements de sa formule (minutes regardées, espace de stockage) et services Cloudflare au coût réel.
+//    dépassements de sa formule (minutes regardées, espace de stockage) et services techniques au coût réel (jamais le nom du prestataire sur une facture).
 // 2) Epsilon contrôle chaque brouillon. 3) « 📢 Publier » : chaque chaîne reçoit sa facture dans l'application
 //    (🧾 Factures), avec son relevé de compte et les numéros où payer. 4) « Marquer payée » à la réception du paiement.
 import { useState } from "react";
@@ -75,7 +75,7 @@ export default function Invoices() {
         { kv: [["Factures en attente de paiement", `${fmt(dueOf(r.channel_id) + (r.status === "draft" ? Number(r.total_fcfa) : 0))} FCFA`]] },
         { h: "5. Où payer" },
         { kv: [["MTN Mobile Money", p.momo_number || "—"], ["Airtel Money", p.airtel_number || "—"], ["Au nom de", p.pay_name || "—"], ["Référence à indiquer", r.number]] },
-        { text: "Les dépassements (minutes, stockage) et les services Cloudflare (conversions sur le serveur, signal d'une chaîne extérieure) sont facturés le mois suivant. Les services Cloudflare sont refacturés au coût réel, sans marge d'Epsilon." },
+        { text: "Les dépassements (minutes, stockage) et les services techniques (conversions sur le serveur, signal d'une chaîne extérieure) sont facturés le mois suivant. Les services techniques sont refacturés au coût réel, sans marge d'Epsilon." },
       ],
     });
   };
@@ -83,7 +83,7 @@ export default function Invoices() {
   const s = settings.data;
   return (<>
     <ScreenTitle eyebrow="EPSILON TV" title="Factures des chaînes" />
-    <Note icon="🧾">Chaque mois : <b>1.</b> préparez les factures du mois terminé, <b>2.</b> contrôlez chaque brouillon, <b>3.</b> « 📢 Publier » : chaque chaîne reçoit sa facture dans l'application (🧾 Factures), avec son relevé de compte et les numéros où payer. Une facture à 0 FCFA est publiée comme « payée ».</Note>
+    <Note icon="🧾">Chaque mois : <b>1.</b> préparez les factures du mois terminé, <b>2.</b> contrôlez chaque brouillon, <b>3.</b> « 📢 Publier » : chaque chaîne reçoit sa facture dans ses 🔔 Notifications et dans le Courrier de son espace Epsilon Business (et dans 🧾 Factures), avec son relevé de compte et les numéros où payer. « Marquer payée » lui envoie un avis de paiement reçu. Une facture à 0 FCFA est publiée comme « payée ».</Note>
     {(settings.error || inv.error) && <div className="error-text">⚠️ Exécutez d'abord le fichier SQL 219 (factures, parties 1 à 3) dans Supabase.</div>}
 
     <section className="chart-card" style={{ marginBottom: 14, padding: 14 }}>
