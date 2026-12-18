@@ -69,7 +69,7 @@ export default function Conversions() {
   const s = settings.data;
   return (<>
     <ScreenTitle eyebrow="EPSILON TV" title="Conversions MP4 sur le serveur" />
-    <Note icon="☁️">Les chaînes convertissent sur le serveur (Cloudflare Stream) les formats que les téléphones ne lisent pas (AVI, WMV, FLV, MPEG…), jusqu'à 30 Go. Chaque chaîne paie <b>au coût réel, sans marge</b> : sa part de l'abonnement Cloudflare du mois (au prorata de ses minutes converties) + ses minutes téléchargées. La facture est ajoutée à son abonnement du mois suivant.</Note>
+    <Note icon="☁️">Les chaînes convertissent sur le serveur (Cloudflare Stream) les formats que les téléphones ne lisent pas (AVI, WMV, FLV, MPEG…), jusqu'à 30 Go. Chaque chaîne paie <b>au coût réel, sans marge</b> : sa part de l'abonnement Cloudflare du mois (au prorata de ses minutes converties) + ses minutes téléchargées, et les minutes regardées d'une chaîne extérieure reçue en signal RTMP / SRT (droits de diffusion). La facture est ajoutée à son abonnement du mois suivant.</Note>
     {(settings.error || report.error) && <div className="error-text">⚠️ Exécutez d'abord le fichier SQL 217 (conversion sur le serveur, parties 1 et 2) dans Supabase.</div>}
 
     <section className="chart-card" style={{ marginBottom: 14, padding: 14 }}>
@@ -106,17 +106,17 @@ export default function Conversions() {
       {!report.loading && !rows.length && <div className="field-hint">Aucune conversion sur le serveur ce mois-là.</div>}
       {rows.length > 0 && (
         <div style={{ overflowX: "auto" }}><table className="activity-table">
-          <thead><tr><th>Chaîne</th><th>Fichiers</th><th>Minutes</th><th>Téléchargement</th><th>Part abonnement</th><th>Total</th><th>Facture</th></tr></thead>
+          <thead><tr><th>Chaîne</th><th>Fichiers</th><th>Minutes converties</th><th>Minutes de signal regardées</th><th>Téléchargement</th><th>Part abonnement</th><th>Total</th><th>Facture</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.channel_id}>
-                <td>{r.channel_name}</td><td>{r.files}</td><td>{fmt(Number(r.minutes))}</td>
+                <td>{r.channel_name}</td><td>{r.files}</td><td>{fmt(Number(r.minutes))}</td><td>{fmt(Number(r.live_minutes || 0))}</td>
                 <td>{Number(r.delivery_usd).toFixed(3).replace(".", ",")} $</td><td>{Number(r.share_usd).toFixed(3).replace(".", ",")} $</td>
                 <td><b>{fmt(r.total_fcfa)} FCFA</b><div className="field-hint">{Number(r.total_usd).toFixed(2).replace(".", ",")} $</div></td>
                 <td>{r.invoice_status === "paid" ? "✅ Payée" : r.invoice_status === "sent" ? "📨 Envoyée" : "—"}</td>
               </tr>
             ))}
-            <tr><td><b>Total</b></td><td>{tot.files}</td><td>{fmt(Math.round(tot.min))}</td><td colSpan={2} /><td><b>{fmt(tot.fcfa)} FCFA</b></td><td /></tr>
+            <tr><td><b>Total</b></td><td>{tot.files}</td><td>{fmt(Math.round(tot.min))}</td><td colSpan={3} /><td><b>{fmt(tot.fcfa)} FCFA</b></td><td /></tr>
           </tbody>
         </table></div>
       )}
