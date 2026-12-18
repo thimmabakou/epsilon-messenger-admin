@@ -1,4 +1,5 @@
-// Tarifs d'Epsilon : prix FIXES dans chaque monnaie (fichier SQL 197, validé par le PDG le 05/12/2026).
+// Tarifs d'Epsilon : prix FIXES dans chaque monnaie (fichier SQL 197, validé par le PDG le 05/12/2026 ;
+// 10 monnaies ajoutées par le fichier SQL 218, validées le 18/12/2026).
 // Le prix affiché aux clients ne suit pas le cours du dollar ou de l'euro : il change seulement ici.
 // La colonne FCFA est la référence enregistrée par le serveur (non modifiable ici).
 import { useState } from "react";
@@ -7,7 +8,9 @@ import { useAdmin, useLoad, Loading } from "../lib/admin";
 import { fmt } from "../lib/format";
 import { Note, ScreenTitle, SecurityGate } from "../components/common";
 
-const CURS = [["usd", "$ US", "États-Unis"], ["eur", "€", "France, Belgique"], ["cad", "$ CA", "Canada"], ["cdf", "FC", "RDC"]];
+const CURS = [["usd", "$ US", "États-Unis"], ["eur", "€", "France, Belgique, zone euro"], ["cad", "$ CA", "Canada"], ["cdf", "FC", "RDC"],
+  ["mad", "DH", "Maroc"], ["tnd", "DT", "Tunisie"], ["dzd", "DA", "Algérie"], ["rwf", "FRw", "Rwanda"], ["aoa", "Kz", "Angola"],
+  ["zar", "R", "Afrique du Sud"], ["mga", "Ar", "Madagascar"], ["brl", "R$", "Brésil"], ["ron", "lei", "Roumanie"], ["rub", "₽", "Russie"]];
 const GROUPS = [["ad_", "📣 Publicités"], ["boost_", "🚀 Sponsoring des produits"], ["shop_", "🛍️ Boutiques"], ["tv_", "📺 Chaînes TV et espace vidéo"], ["studio_", "🖥️ Epsilon TV Studio"], ["biz_", "💼 Epsilon Business"]];
 const num = (v) => { const n = Number(String(v).replace(",", ".").replace(/\s/g, "")); return Number.isFinite(n) && n >= 0 ? n : null; };
 
@@ -18,7 +21,7 @@ export default function Tarifs() {
   const [gate, setGate] = useState(null);
   const { data, error, reload } = useLoad(() => q(supabase.from("eg_prices").select("*").order("sort")), []);
 
-  const val = (r, c) => edit[r.key]?.[c] ?? String(r[c]).replace(".", ",");
+  const val = (r, c) => edit[r.key]?.[c] ?? String(r[c] ?? "").replace(".", ",");
   const set = (r, c, v) => setEdit((e) => ({ ...e, [r.key]: { ...(e[r.key] || {}), [c]: v } }));
   const changed = Object.entries(edit).filter(([k, v]) => {
     const r = data?.find((x) => x.key === k);
@@ -49,7 +52,7 @@ export default function Tarifs() {
   return (<>
     <ScreenTitle eyebrow="ARGENT" title="Tarifs dans chaque monnaie" />
     <Note icon="💱">Chaque client voit les prix dans la monnaie de son pays (reconnue par l'indicatif de son numéro). Ces prix sont <b>fixes</b> : ils ne suivent pas le cours du dollar ou de l'euro. Ils changent seulement quand vous les modifiez ici. La conversion se fait à la banque ou chez l'opérateur au moment du paiement. La colonne FCFA est la référence et ne se modifie pas ici.</Note>
-    {error && <div className="error-text">⚠️ Exécutez d'abord le fichier SQL 197 (tarifs fixes) dans Supabase.</div>}
+    {error && <div className="error-text">⚠️ Exécutez d'abord les fichiers SQL 197 et 218 (tarifs fixes) dans Supabase.</div>}
     {!data && !error && <Loading />}
     {data && GROUPS.map(([pre, title]) => (
       <section key={pre} className="chart-card" style={{ marginBottom: 14, padding: 14 }}>
