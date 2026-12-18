@@ -19,6 +19,7 @@ export const NAV_ITEMS = [
   { key: "ads", label: "Publicités", icon: "📣" },
   { key: "tarifs", label: "Tarifs (monnaies)", icon: "💱" },
   { key: "conversions", label: "Conversions TV (factures)", icon: "☁️" },
+  { key: "relays", label: "Droits de diffusion TV", icon: "📡" },
   { key: "support", label: "Service client", icon: "🎧" },
   { key: "ia", label: "Epsilon IA", icon: "🤖" },
   { key: "reports", label: "Signalements", icon: "🚩" },
