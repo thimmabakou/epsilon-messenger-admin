@@ -15,6 +15,7 @@ import Ringtones from "../screens/Ringtones";
 import Channels from "../screens/Channels";
 import Ads from "../screens/Ads";
 import Tarifs from "../screens/Tarifs";
+import Conversions from "../screens/Conversions";
 import ShopPayments from "../screens/ShopPayments";
 import BizPayments from "../screens/BizPayments";
 import BizVerify from "../screens/BizVerify";
@@ -37,7 +38,7 @@ import Team from "../screens/Team";
 import { teamUnread } from "../lib/team";
 import { printScreen } from "../lib/printDoc";
 
-const SCREENS = { overview: Overview, users: Users, calls: Calls, marketplace: Marketplace, shoppay: ShopPayments, business: BizPayments, bizverify: BizVerify, bizdirection: BizDirection, rules: Rules, calendar: Calendar, escrow: Escrow, music: Music, ringtones: Ringtones, channels: Channels, ads: Ads, tarifs: Tarifs, support: Support, ia: EpsilonIA, reports: Reports, stats: Stats, documents: Documents, admins: Admins, versions: Versions, requests: Requests, security: Security, settings: Settings, team: Team };
+const SCREENS = { overview: Overview, users: Users, calls: Calls, marketplace: Marketplace, shoppay: ShopPayments, business: BizPayments, bizverify: BizVerify, bizdirection: BizDirection, rules: Rules, calendar: Calendar, escrow: Escrow, music: Music, ringtones: Ringtones, channels: Channels, ads: Ads, tarifs: Tarifs, conversions: Conversions, support: Support, ia: EpsilonIA, reports: Reports, stats: Stats, documents: Documents, admins: Admins, versions: Versions, requests: Requests, security: Security, settings: Settings, team: Team };
 
 export default function AdminApp({ me, onLogout, reloadMe }) {
   const [section, setSection] = useState("overview");
