@@ -45,7 +45,7 @@ export const EXETA_FUNCTIONS_SHEET = {
     },
     {
       "t": "★ Exetat (7 fonctions)",
-      "d": "NB.UNIQUE(plage) : ★ Nombre de valeurs différentes ; ENLETTRES(montant; [\"francs CFA\"]) [anglais INWORDS] : ★ Montant en toutes lettres (factures, chèques) ; EUR.FCFA(montant_en_euros) : ★ Euros → FCFA (1 € = 655,957 FCFA, parité fixe) ; FCFA.EUR(montant_en_FCFA) : ★ FCFA → euros (parité fixe) ; NB.JOURS.OUVRES.PAYS(début; fin; [\"cg\"|\"ci\"|…]) : ★ Jours ouvrés sans les jours fériés du pays (cg, ci, cm, sn…) ; VARIATION(ancien; nouveau) [anglais PCT.CHANGE] : ★ Évolution en % entre deux valeurs ; ARRONDI_FCFA(montant; [multiple: 5]) : ★ Arrondit un prix (ex. aux 5 ou 25 FCFA)."
+      "d": "NB.UNIQUE(plage) : ★ Nombre de valeurs différentes ; ENLETTRES(montant; [\"XAF\"]; [\"fr\"]) [anglais INWORDS] : ★ Montant en toutes lettres, 8 langues (fr, en, es, pt, ro, ru, zh, ar) et 16 monnaies (XAF, XOF, CDF, EUR, USD, CAD, MAD, TND, DZD, RWF, AOA, ZAR, MGA, BRL, RON, RUB), avec accord de la monnaie et des centimes (factures, chèques) ; EUR.FCFA(montant_en_euros) : ★ Euros → FCFA (1 € = 655,957 FCFA, parité fixe) ; FCFA.EUR(montant_en_FCFA) : ★ FCFA → euros (parité fixe) ; NB.JOURS.OUVRES.PAYS(début; fin; [\"cg\"|\"ci\"|…]) : ★ Jours ouvrés sans les jours fériés du pays (cg, ci, cm, sn…) ; VARIATION(ancien; nouveau) [anglais PCT.CHANGE] : ★ Évolution en % entre deux valeurs ; ARRONDI_FCFA(montant; [multiple: 5]) : ★ Arrondit un prix (ex. aux 5 ou 25 FCFA)."
     }
   ],
   "tips": [
