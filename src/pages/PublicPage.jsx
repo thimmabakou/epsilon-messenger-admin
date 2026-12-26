@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { DOCUMENT_LINKS, FEATURES } from "../lib/constants";
 import { go } from "../lib/nav";
+import { COMPANY } from "../lib/company";
+import ContactBlock from "../components/ContactBlock";
 
 export default function PublicPage() {
   const [soon, setSoon] = useState(false);
@@ -31,6 +33,11 @@ export default function PublicPage() {
         ))}
       </div>
     </section>
-    <footer className="public-footer">© Epsilon Messenger — www.epsilonmessenger.cg — Fait au Congo</footer>
+    <ContactBlock />
+    <footer className="public-footer">
+      © Epsilon Messenger — www.epsilonmessenger.cg — Fait au Congo
+      <span>Édité par <a href={COMPANY.site} target="_blank" rel="noreferrer">{COMPANY.name}</a> · {COMPANY.trade}</span>
+      <span>RCCM {COMPANY.rccm} · NIU {COMPANY.niu}</span>
+    </footer>
   </>);
 }

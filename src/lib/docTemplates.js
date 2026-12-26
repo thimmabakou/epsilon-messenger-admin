@@ -2,9 +2,11 @@
 // Le PDG les charge dans l'éditeur (Documents → « 📥 Charger le modèle »), complète les passages [À COMPLÉTER],
 // relit, puis publie. Ce ne sont pas des avis juridiques : à faire relire par un juriste au Congo avant le lancement public.
 
+import { COMPANY } from "./company.js";
+
 const MAJ = "Dernière mise à jour : [DATE DE PUBLICATION]";
-const EDITEUR = "[NOM LÉGAL DE L'ENTREPRISE], [forme juridique], RCCM [numéro], NIU [numéro], siège : [adresse], République du Congo";
-const CONTACT = "le Service client dans l'application (Paramètres → Service client) ou par e-mail à [ADRESSE E-MAIL DE CONTACT]";
+const EDITEUR = `${COMPANY.name} (nom commercial : ${COMPANY.trade}), ${COMPANY.form}, RCCM ${COMPANY.rccm}, NIU ${COMPANY.niu}, siège : ${COMPANY.address}, République du Congo`;
+const CONTACT = "le Service client dans l'application (Paramètres → Service client) ou par e-mail à " + COMPANY.email;
 
 export const DOC_TEMPLATES = {
   // ───────────────────────────── CONDITIONS EPSILON BUSINESS ─────────────────────────────

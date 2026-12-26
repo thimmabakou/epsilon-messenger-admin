@@ -1,5 +1,6 @@
 // Centre d'aide public : explique comment joindre le service client ou signaler un contenu depuis l'application
 import { useState } from "react";
+import ContactBlock from "../components/ContactBlock";
 
 export default function HelpPage() {
   const [mode, setMode] = useState(null);
@@ -22,6 +23,8 @@ export default function HelpPage() {
         <button className="ghost-button" onClick={() => setMode(null)}>Retour au centre d'aide</button>
       </div>
     )}
+
+    {mode === "support" && <ContactBlock title="Vous n'arrivez pas à ouvrir l'application ?" />}
 
     {mode === "report" && (
       <div className="help-confirmation">

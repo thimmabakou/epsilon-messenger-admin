@@ -104,6 +104,15 @@ button, input, textarea { font-family: inherit; }
 }
 .document-card:hover { border-color: var(--fuchsia); }
 .public-footer { text-align: center; padding: 20px 0 6px; color: var(--ink-soft); font-size: 12px; }
+.public-footer span { display: block; margin-top: 4px; overflow-wrap: anywhere; } .public-footer a { color: var(--fuchsia); font-weight: 600; }
+.public-contact { margin: 0 0 28px; } .public-contact h2 { font-size: 15px; margin-bottom: 12px; }
+.help-confirmation + .public-contact { margin-top: 28px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 640px) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-card.wide { grid-column: 1 / -1; } }
+.contact-card { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--white); color: var(--ink); text-decoration: none; }
+a.contact-card:hover { border-color: var(--fuchsia); }
+.contact-icon { font-size: 20px; flex: none; }
+.contact-card small { display: block; color: var(--ink-soft); font-size: 12px; } .contact-card strong { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
 
 .help-subtitle { color: var(--ink-soft); margin: -8px 0 20px; font-size: 14px; }
 .help-choices { display: grid; grid-template-columns: 1fr; gap: 14px; }
