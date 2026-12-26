@@ -37,10 +37,38 @@ export const CSC_SHEET = {
   intro:
     "CONGO SERVICES COMPANY SARL (sigle CSC) est une société congolaise dont le gérant est M. Samuel MABAKOU. Zandu Startup est son nom commercial et son projet : relier entre eux les marchés du Congo pour vendre, acheter et livrer d'une ville à l'autre. Epsilon est présentée comme un produit de Zandu Startup.",
   steps: [
-    { t: "Ce que le projet Zandu prévoit", d: "Moderniser et relier les marchés domaniaux (Brazzaville, Pointe-Noire, Dolisie, Ouesso, Oyo…), le Wi-Fi public dans les marchés et les jardins publics, la vente en ligne avec livraison, le marketing en ligne, et Zandu Retraite. Ce sont des projets : ils ne sont pas tous ouverts." },
+    { t: "Ce que le projet Zandu prévoit", d: "Moderniser et relier les marchés domaniaux (Brazzaville, Pointe-Noire, Dolisie, Ouesso, Oyo…), le Wi-Fi public dans les marchés et les jardins publics, la vente en ligne avec livraison, le marketing en ligne, et Zandu Retraite. Ce sont des projets : ils ne sont pas tous ouverts. Le détail est dans la fiche « Programme national des marchés domaniaux connectés du Congo »." },
     { t: "Où se trouve CSC", d: "Croisement de l'avenue de la Gare routière et de l'avenue Matsoua, 1er étage du bâtiment administratif du marché Total A, Bacongo, Brazzaville." },
     { t: "Joindre CSC", d: "Téléphone : 06 622 39 87. Pour une question sur l'application Epsilon, écrire plutôt au « Service client Epsilon », épinglé en premier dans les discussions." },
   ],
 };
 
-export const ZANDU_SHEETS = [ZANDU_RETRAITE_SHEET, CSC_SHEET];
+// Source : livre blanc institutionnel de décembre 2026. Tout est au stade de PROJET soumis aux autorités.
+export const PROGRAMME_SHEET = {
+  id: "zandu-programme",
+  icon: "🏪",
+  title: "Programme national des marchés domaniaux connectés du Congo (projet Zandu) : les 13 composantes",
+  who: "Tous les utilisateurs — quand on parle du programme Zandu, des marchés connectés, de Zandu WiFi, des téléphones publics, du Marché virtuel du Congo, de CMD.TV, de SYNACOM, de la diaspora, de DGM ou de l'inclusion financière",
+  intro:
+    "Le Programme national des marchés domaniaux connectés du Congo est un PROJET privé de CONGO SERVICES COMPANY SARL (Zandu Startup), présenté aux autorités dans un livre blanc de décembre 2026. Son but : moderniser les marchés du Congo grâce au numérique (Internet, vente en ligne, communication, gestion, paiements, orientation vers les services financiers et sociaux). Ce n'est pas un programme de l'État, et aucune autorisation, aucun financement ni aucun partenariat n'est annoncé. Les 13 composantes prévues, de A à M : A Interconnexion des marchés ; B Zandu WiFi ; C Téléphones publics ; D Marché virtuel du Congo ; E Zandu Retraite ; F Diaspora – Retraite, Retour au pays ; G Retraite complémentaire ; H Assistance Mutuelle ; I CMD.TV ; J Radio WiFi – Mégaphone (SYNACOM) ; K Epsilon Messenger ; L DGM – Digitalisation et Gestion des Marchés ; M IFB – Inclusion Financière et Bancarisation. Epsilon Messenger est déjà ouverte à tous ; les autres composantes sont des projets, qui dépendent des études, des autorisations et des financements.",
+  steps: [
+    { t: "Se connecter et téléphoner (A, B, C)", d: "Interconnexion : relier peu à peu les marchés entre eux. Zandu WiFi : un accès Internet public prépayé dans les marchés et, si possible, les jardins publics. Téléphones publics : des postes payés à l'usage. Aucun tarif n'est fixé." },
+    { t: "Vendre et acheter (D)", d: "Marché virtuel du Congo : présenter et vendre les produits locaux sur place, à distance et, selon la livraison, à l'étranger. En attendant, un commerçant peut déjà ouvrir sa boutique dans Epsilon Market." },
+    { t: "Retraite et entraide (E, F, G, H)", d: "Zandu Retraite pour les commerçants des marchés et les travailleurs indépendants du secteur informel (voir la fiche « Zandu Retraite ») ; un volet séparé pour la diaspora (information, retour au pays) ; une retraite complémentaire et une assistance mutuelle, seulement à l'étude. Tout ce qui est réglementé sera confié à des organismes habilités." },
+    { t: "Informer et communiquer (I, J, K)", d: "CMD.TV (Congo Marchés Domaniaux Télévision) : reportages et émissions sur les marchés, « La voix digitale des marchés du Congo ». SYNACOM : des haut-parleurs reliés en WiFi pour les annonces dans les marchés. Epsilon Messenger : messagerie, appels, fichiers et groupes. CMD.TV et Epsilon TV sont deux choses différentes." },
+    { t: "Gérer les marchés et accéder à la banque (L, M)", d: "DGM : des outils pour aider les responsables des marchés (emplacements, archives, rapports), sans remplacer les autorités. IFB : informer et orienter les commerçants vers les banques et établissements habilités. DGM et IFB ne doivent pas être confondus." },
+    { t: "Où et quand", d: "Un essai du programme est proposé aux marchés Total A, Total B et Total C à Brazzaville. Pour Zandu Retraite, l'essai proposé commence au marché Total A. Aucune date n'est fixée. L'extension à Pointe-Noire et aux autres départements sera étudiée après l'évaluation." },
+    { t: "Les paiements prévus", d: "D'abord Mobile Money (MTN MoMo et Airtel Money), puis le code QR, puis la carte Visa ; les tickets prépayés seulement en secours. Ces moyens concernent les futurs services du programme." },
+  ],
+  tips: [
+    "Personne ne doit payer aujourd'hui pour une inscription, un emplacement ou un emploi au nom de ce programme : si on demande de l'argent, ne pas payer et prévenir le Service client.",
+    "Ne citer aucune administration, banque ou opérateur comme partenaire : aucun accord n'est annoncé.",
+    "Contact de CONGO SERVICES COMPANY : 06 622 39 87.",
+  ],
+  problems: [
+    { q: "Le WiFi de Zandu marche-t-il déjà dans mon marché ?", a: "Non annoncé à ce jour : c'est un projet, avec un essai proposé aux marchés Total A, B et C de Brazzaville." },
+    { q: "Est-ce un programme du Gouvernement ?", a: "Non. C'est une initiative privée de CONGO SERVICES COMPANY, présentée aux autorités pour avis." },
+  ],
+};
+
+export const ZANDU_SHEETS = [ZANDU_RETRAITE_SHEET, PROGRAMME_SHEET, CSC_SHEET];
