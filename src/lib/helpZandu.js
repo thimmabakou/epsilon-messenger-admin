@@ -40,6 +40,7 @@ export const CSC_SHEET = {
     { t: "Ce que le projet Zandu prévoit", d: "Moderniser et relier les marchés domaniaux (Brazzaville, Pointe-Noire, Dolisie, Ouesso, Oyo…), le Wi-Fi public dans les marchés et les jardins publics, la vente en ligne avec livraison, le marketing en ligne, et Zandu Retraite. Ce sont des projets : ils ne sont pas tous ouverts. Le détail est dans la fiche « Programme national des marchés domaniaux connectés du Congo »." },
     { t: "Où se trouve CSC", d: "Croisement de l'avenue de la Gare routière et de l'avenue Matsoua, 1er étage du bâtiment administratif du marché Total A, Bacongo, Brazzaville." },
     { t: "Organigramme du site de CSC", d: "Il se modifie sur le site de CSC, page « La société », bouton « Gérer l'organigramme », avec un code secret. Code oublié : seul le PDG peut l'afficher ou le changer, dans le site administrateur (fichier SQL 230)." },
+    { t: "Joindre Epsilon", d: "D'abord le « Service client Epsilon », épinglé en premier dans les discussions. Si l'application ne s'ouvre pas : téléphone 06 465 70 29 ou WhatsApp 05 56 07 831. Ces contacts et l'adresse sont aussi sur la page d'accueil et dans le centre d'aide du site d'Epsilon." },
     { t: "Joindre CSC", d: "Téléphone : 06 622 39 87. E-mail : cscprojetcontact@gmail.com. Pour une question sur l'application Epsilon, écrire plutôt au « Service client Epsilon », épinglé en premier dans les discussions." },
   ],
 };
