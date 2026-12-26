@@ -1,20 +1,18 @@
 // Page d'accueil publique
-import { useState } from "react";
 import { DOCUMENT_LINKS, FEATURES } from "../lib/constants";
 import { go } from "../lib/nav";
-import { COMPANY } from "../lib/company";
+import { COMPANY, DOWNLOAD_URL } from "../lib/company";
 import ContactBlock from "../components/ContactBlock";
 
 export default function PublicPage() {
-  const [soon, setSoon] = useState(false);
   return (<>
     <section className="public-hero">
       <div className="public-hero-content">
         <span className="eyebrow">EPSILON MESSENGER</span>
         <h1>Un renouveau de la messagerie, pensé et fait au Congo</h1>
         <p>Discutez, appelez, publiez des statuts et vendez sur une seule application pensée pour l'Afrique.</p>
-        <button className="primary-button" onClick={() => setSoon(true)}>⬇️ Télécharger l'application</button>
-        {soon && <p style={{ marginTop: 10, fontSize: 14 }}>L'application sera bientôt disponible au téléchargement.</p>}
+        <a className="primary-button" href={DOWNLOAD_URL} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>⬇️ Télécharger l'application</a>
+        <p style={{ fontSize: 13 }}>Android, iPhone, Windows et Mac</p>
       </div>
     </section>
     <section className="public-features">
