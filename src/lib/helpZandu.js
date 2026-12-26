@@ -41,7 +41,7 @@ export const CSC_SHEET = {
     { t: "Où se trouve CSC", d: "Croisement de l'avenue de la Gare routière et de l'avenue Matsoua, 1er étage du bâtiment administratif du marché Total A, Bacongo, Brazzaville." },
     { t: "Organigramme du site de CSC", d: "Il se modifie sur le site de CSC, page « La société », bouton « Gérer l'organigramme », avec un code secret. Code oublié : seul le PDG peut l'afficher ou le changer, dans le site administrateur (fichier SQL 230)." },
     { t: "Joindre Epsilon", d: "D'abord le « Service client Epsilon », épinglé en premier dans les discussions. Si l'application ne s'ouvre pas : téléphone 06 465 70 29 ou WhatsApp 05 56 07 831. Ces contacts et l'adresse sont aussi sur la page d'accueil et dans le centre d'aide du site d'Epsilon." },
-    { t: "Joindre CSC", d: "Téléphone : 06 622 39 87 ou 05 638 87 99. Fixe : 22 260 32 01. WhatsApp : 06 841 51 42. E-mail : cscprojetcontact@gmail.com. Adresse postale : B.P. 811, Brazzaville. Pour une question sur l'application Epsilon, écrire plutôt au « Service client Epsilon », épinglé en premier dans les discussions." },
+    { t: "Joindre CSC", d: "Téléphone : 06 622 39 87 ou 05 638 87 99. Fixe : 22 260 32 01. WhatsApp : 06 841 51 42. E-mail : cscprojetcontact@gmail.com. Adresse postale : B.P. 811, Brazzaville. Site internet : www.zandu-startup.cg, encore en développement (pas encore ouvert). Pour une question sur l'application Epsilon, écrire plutôt au « Service client Epsilon », épinglé en premier dans les discussions." },
   ],
 };
 
