@@ -4,6 +4,7 @@ import { supabase, q, rpc } from "../lib/supabase";
 import { useAdmin, useLoad, Loading } from "../lib/admin";
 import { ago, dateTime } from "../lib/format";
 import { PwInput, ScreenTitle, SecurityGate } from "../components/common";
+import OrgCode from "../components/OrgCode";
 
 export default function Security({ flags }) {
   const { act } = useAdmin();
@@ -85,6 +86,7 @@ export default function Security({ flags }) {
           </div>
         )}
       </div>
+      <OrgCode />
       <div className="sec-card">
         <h2>🔑 Connexions des administrateurs</h2>
         {d.logins.length === 0 && <p className="reports-empty">Aucune connexion enregistrée.</p>}
