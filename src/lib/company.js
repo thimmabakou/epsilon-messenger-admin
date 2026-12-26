@@ -16,3 +16,5 @@ export const CONTACTS = [
   { icon: "🏢", label: "Téléphone CONGO SERVICES COMPANY", value: "+242 06 622 39 87", href: "tel:+242066223987" },
   { icon: "✉️", label: "E-mail", value: COMPANY.email, href: "mailto:" + COMPANY.email },
 ];
+// Page de téléchargement d'Epsilon (Android, iPhone, Windows, Mac)
+export const DOWNLOAD_URL = "https://epsilon-messenger-app.pages.dev/telecharger.html";
