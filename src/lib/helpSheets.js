@@ -7,6 +7,7 @@
 import { EXETA_SHEETS } from "./helpExeta.js";
 import { BIZ_ORG_SHEETS } from "./helpBizOrg.js";
 import { IA_EXPERT_SHEETS } from "./helpIaExpert.js";
+import { ZANDU_SHEETS } from "./helpZandu.js";
 
 export const TV_PRICE_PER_MIN = 1.2; // FCFA par minute regardée (1 spectateur × 1 minute), validé par le PDG le 11/10/2026
 
@@ -1464,6 +1465,7 @@ export const HELP_SHEETS = [
   ...EXETA_SHEETS,
   ...BIZ_ORG_SHEETS,
   ...IA_EXPERT_SHEETS,
+  ...ZANDU_SHEETS,
 ];
 
 // Texte simple d'une fiche (pour la copier et l'envoyer à un client)
