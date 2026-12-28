@@ -5,6 +5,7 @@
 // sa copie dans le dépôt de l'application avec  node scripts/ia-docs.mjs ../epsilon-messenger-admin
 
 import { EXETA_SHEETS } from "./helpExeta.js";
+import { REDAC_SHEETS } from "./helpRedac.js";
 import { BIZ_ORG_SHEETS } from "./helpBizOrg.js";
 import { IA_EXPERT_SHEETS } from "./helpIaExpert.js";
 import { ZANDU_SHEETS } from "./helpZandu.js";
@@ -1471,6 +1472,7 @@ export const HELP_SHEETS = [
     ],
   },
   ...EXETA_SHEETS,
+  ...REDAC_SHEETS,
   ...BIZ_ORG_SHEETS,
   ...IA_EXPERT_SHEETS,
   ...ZANDU_SHEETS,
