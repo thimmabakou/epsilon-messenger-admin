@@ -53,7 +53,7 @@ export const REDAC_SHEETS = [{
   tips: ["Sans connexion, « Gardé dans ce téléphone » s'affiche : le travail part dans le compte dès que la connexion revient.", "En Expert, la page libre a en plus « Précis » : position, taille et angle en chiffres."],
   problems: [
     { q: "« Exetat et Redac.cg ont disparu de la page d'Epsilon Business. »", a: "C'est voulu : la page d'Epsilon Business est réservée aux entreprises. Les logiciels personnels sont dans Paramètres → « Espace pour enfants » → « Exetat » et « Redac.cg », avec les mêmes travaux." },
-    { q: "« Dans mon entreprise, je ne vois pas le mode Débutant ni Redac.cg pour enfants. »", a: "C'est voulu : l'espace d'une entreprise garde la version pro. Pour le mode Débutant et les enfants : Paramètres → « Espace pour enfants » → « Exetat » ou « Redac.cg » (en bas : « Pour les parents et les grands »). Les affiches, présentations et cartes professionnelles sont, elles, aussi dans l'entreprise, sous le traitement de texte." },
+    { q: "« Dans mon entreprise, je ne vois pas le mode Débutant ni Redac.cg pour enfants. »", a: "C'est voulu : l'espace d'une entreprise garde la version pro. Pour le mode Débutant et les enfants : Paramètres → « Espace pour enfants » → « Exetat » ou « Redac.cg » (en bas : « Pour les parents et les grands »). Seules les entreprises « École, formation » abonnées ont en plus l'onglet « Programme enfants » (voir sa fiche). Les affiches, présentations et cartes professionnelles sont, elles, aussi dans l'entreprise, sous le traitement de texte." },
     { q: "« Je ne trouve plus mes formules et mes onglets dans Exetat. »", a: "Vous êtes en Débutant. Toucher « Expert » en haut du tableau ou de l'accueil : tout revient, avec le même tableau." },
     { q: "« Je ne retrouve pas mon travail sur mon autre appareil. »", a: "Rouvrir Exetat ou Redac.cg avec la connexion sur le premier appareil : ce qui était gardé dans le téléphone part dans le compte. Il faut le même compte Epsilon sur les deux." },
     { q: "« Mon tableau d'entreprise n'est pas dans l'Exetat des Paramètres. »", a: "Normal : dans les Paramètres, ce sont les tableaux personnels. Les tableaux de l'entreprise restent dans l'espace de l'entreprise, onglet Exetat." },
@@ -142,5 +142,29 @@ export const REDAC_SHEETS = [{
     { q: "« Le texte est trop petit dans la bulle. »", a: "Agrandir la bulle : toucher la bulle, fermer l'écriture avec ✓, puis tirer un rond rose. « A+ » agrandit aussi, tant qu'il y a de la place." },
     { q: "« Une lettre est rouge et la leçon de clavier n'avance plus. »", a: "La lettre tapée n'est pas la bonne : l'effacer et recommencer. Attention aux accents et, dans les phrases, aux majuscules." },
     { q: "« Le livre à plier n'est pas dans l'ordre. »", a: "Dans la fenêtre d'impression, choisir recto verso avec « retourner sur le petit côté » (bord court) et le format A4 couché." },
+  ],
+}, {
+  id: "programme-enfants",
+  icon: "🎒",
+  title: "Programme enfants : apprendre Exetat et Redac.cg aux enfants, jour après jour (écoles)",
+  who: "Les entreprises du secteur « École, formation » dont l'abonnement Epsilon Business est à jour : direction et enseignants. L'entreprise Epsilon le voit aussi",
+  intro:
+    "Un onglet d'Epsilon Business pour les écoles : 12 semaines, 5 leçons par semaine, 25 minutes par jour, pour des enfants dès 5 ans. Sept matières : arithmétique, opérations, classement, dessin et coloriage, écriture et clavier, langage et livres, tableaux. Trois étapes : jusqu'à 5, jusqu'à 10 avec un premier tableau, puis Exetat calcule (total, deux colonnes, graphique). Chaque leçon dit quoi faire avec les mains, quoi faire à l'écran et comment voir que l'enfant a compris, et ouvre directement l'exercice, le livre ou le tableau. Les autres entreprises et les particuliers gardent « Redac.cg pour enfants » et Exetat Débutant dans leurs Paramètres, mais sans le programme.",
+  steps: [
+    { t: "Ouvrir le programme", d: "Epsilon Business → onglet « Programme enfants ». Il s'ouvre sur la première leçon qui n'est pas encore faite." },
+    { t: "Préparer la classe", d: "Dans la leçon : « Ajouter un prénom », un prénom par ligne. Ce sont les mêmes prénoms que dans « Mes exercices » et « J'apprends à taper ». « Ma classe » : plusieurs classes, résultats, et les mettre dans Exetat." },
+    { t: "Faire la leçon", d: "Lire « Avec les mains » et le faire avec toute la classe. Toucher ensuite le prénom d'un enfant, puis le grand bouton de couleur : l'exercice s'ouvre. La flèche du haut revient à la leçon, pour l'enfant suivant. À la fin : « Leçon faite »." },
+    { t: "Les leçons dans Exetat", d: "Le tableau du jour est déjà préparé (Mes animaux, Mon marché, Les présences avec les prénoms de la classe…). Il est gardé : la leçon suivante rouvre le même. « Un tableau neuf » en prépare un autre pour un autre groupe. Les tableaux se retrouvent aussi dans Paramètres → « Exetat »." },
+    { t: "Voir tout le programme", d: "« Programme » : les 3 étapes et les 12 semaines. Toucher une semaine, puis une leçon pour l'ouvrir. On peut aller dans l'ordre que l'on veut." },
+    { t: "Suivre chaque enfant", d: "« Suivi » → toucher un prénom → pour chaque ligne : « Pas encore », « Avec de l'aide » ou « Tout seul ». Toucher encore pour enlever." },
+    { t: "Imprimer", d: "La semaine (sous la leçon), tout le programme (sous « Programme ») ou les fiches de suivi, une page par enfant (sous « Suivi »), avec le nom et le logo de l'école." },
+  ],
+  tips: ["Un seul téléphone suffit pour une classe, par groupes de 4 à 6 enfants. Les autres travaillent sur les fiches papier.", "La classe, les leçons faites et le suivi sont dans le compte de chaque enseignant : chacun a sa classe.", "Le programme reste lisible sans connexion pendant 15 jours après la dernière ouverture avec Internet.", "Les leçons sont écrites en français ; les boutons suivent la langue de l'application."],
+  problems: [
+    { q: "« Je ne vois pas l'onglet Programme enfants. »", a: "Vérifier deux choses : le secteur de l'entreprise doit être « École, formation » (choisi à l'inscription, puis bloqué) et l'abonnement doit être à jour. Il reste 3 jours après l'échéance. Un particulier ne l'a pas." },
+    { q: "« Un enseignant ne voit pas l'onglet. »", a: "Il doit être inscrit dans l'entreprise de l'école et avoir accepté l'invitation. L'onglet est visible par toutes les personnes de l'école." },
+    { q: "« Le tableau de la leçon est déjà rempli. »", a: "C'est celui de la dernière fois. Toucher « Un tableau neuf » pour repartir d'un tableau vide." },
+    { q: "« Les prénoms ajoutés ne sont pas dans le tableau. »", a: "Le tableau a été préparé avant. Toucher « Un tableau neuf » : il reprend tous les prénoms de la classe." },
+    { q: "« Un collègue ne voit pas mes leçons faites. »", a: "C'est normal : chaque enseignant a sa classe et son avancement, dans son propre compte Epsilon." },
   ],
 }];
