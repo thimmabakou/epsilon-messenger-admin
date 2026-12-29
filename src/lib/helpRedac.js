@@ -4,9 +4,9 @@ export const REDAC_SHEETS = [{
   id: "redac-guide",
   icon: "📝",
   title: "Redac.cg : écrire comme dans Word (lettre, rapport, mémoire, livre, sommaire, notes, pages)",
-  who: "Tout le monde, même sans entreprise : Paramètres → « Redac.cg » (travaux personnels), ou l'onglet « Redac.cg » d'une entreprise. En mode Expert",
+  who: "Tout le monde, même sans entreprise : Paramètres → « Espace pour enfants » → « Redac.cg » (travaux personnels), ou l'onglet « Redac.cg » d'une entreprise. En mode Expert",
   intro:
-    "Le traitement de texte de Redac.cg fait ce que fait Word, avec de gros boutons : styles et titres, sommaire automatique, notes en bas de page, numéros de page, en-tête, colonnes, filigrane, tableaux, graphiques, schémas, lettres en série, ouverture et création de vrais fichiers Word. Où : Paramètres → « Redac.cg » → « Écrire un texte » (ou Expert), ou l'onglet « Redac.cg » d'une entreprise. Les quatre premiers boutons font presque tout : « Ajouter », « Style », « Page », « Voir les pages ». Pour les affiches, présentations et cartes : fiche « Redac.cg pro : présentations, affiches, cartes ».",
+    "Le traitement de texte de Redac.cg fait ce que fait Word, avec de gros boutons : styles et titres, sommaire automatique, notes en bas de page, numéros de page, en-tête, colonnes, filigrane, tableaux, graphiques, schémas, lettres en série, ouverture et création de vrais fichiers Word. Où : Paramètres → « Espace pour enfants » → « Redac.cg » → « Écrire un texte » (ou Expert), ou l'onglet « Redac.cg » d'une entreprise. Les quatre premiers boutons font presque tout : « Ajouter », « Style », « Page », « Voir les pages ». Pour les affiches, présentations et cartes : fiche « Redac.cg pro : présentations, affiches, cartes ».",
   steps: [
     { t: "Créer un document", d: "« Page vierge » ou un modèle : CV, lettre administrative, note de service, attestation, demande, compte rendu, contrat, rapport, mémoire ou thèse, projet d'entreprise, lettre de motivation, procès-verbal, règlement intérieur, convocation, livre ou roman (A5), journal (2 colonnes). Tout s'enregistre tout seul." },
     { t: "Ouvrir un document Word", d: "« Ouvrir un fichier Word » (ou « Ouvrir un Word » en Débutant) → choisir le fichier .docx. Titres, listes, tableaux, images, notes et numéros sont gardés. « Voir les pages » → « Fichier Word » redonne un .docx." },
@@ -38,7 +38,7 @@ export const REDAC_SHEETS = [{
   title: "Exetat et Redac.cg faciles : pour tout le monde, Débutant ou Expert",
   who: "Tout le monde, avec ou sans entreprise, sur téléphone, tablette ou ordinateur. Gratuit",
   intro:
-    "Exetat (tableaux) et Redac.cg (lettres, affiches, présentations) sont ouverts à tous. Où : Paramètres → « Exetat » ou « Redac.cg ». Dans une entreprise (Epsilon Business), les onglets « Exetat » et « Redac.cg » servent au travail professionnel : ni Débutant, ni enfants. En haut, on choisit « Débutant » (gros boutons, on est guidé) ou « Expert » (toutes les fonctions). Le choix reste jusqu'à ce que la personne le change, et on passe de l'un à l'autre avec le même tableau. Tout s'enregistre tout seul, même sans connexion.",
+    "Exetat (tableaux) et Redac.cg (lettres, affiches, présentations) sont ouverts à tous. Où : Paramètres → « Espace pour enfants » → « Exetat » ou « Redac.cg » (en bas : « Pour les parents et les grands »). Dans une entreprise (Epsilon Business), les onglets « Exetat » et « Redac.cg » servent au travail professionnel : ni Débutant, ni enfants. En haut, on choisit « Débutant » (gros boutons, on est guidé) ou « Expert » (toutes les fonctions). Le choix reste jusqu'à ce que la personne le change, et on passe de l'un à l'autre avec le même tableau. Tout s'enregistre tout seul, même sans connexion.",
   steps: [
     { t: "Exetat Débutant : créer un tableau", d: "Toucher ce qu'on veut noter (Mes ventes, Mes dépenses, Une facture, Notes d'élèves, Mon stock, Les présences, Emploi du temps, Autre chose) → garder ou enlever des colonnes → « Créer mon tableau ». Avec « Faire les calculs tout seul » coché, le total, le reste ou la moyenne sont déjà là." },
     { t: "Exetat Débutant : écrire", d: "Toucher une case, écrire, touche Entrée : on passe à la case suivante ; à la fin de la dernière ligne, une nouvelle ligne arrive. « Ajouter une ligne » en bas, le « + » à droite pour une colonne. Toucher un titre pour changer la colonne, la ranger dans l'ordre, l'élargir ou l'effacer. Toucher un numéro de ligne pour ajouter ou effacer une ligne." },
@@ -51,8 +51,8 @@ export const REDAC_SHEETS = [{
   ],
   tips: ["Sans connexion, « Gardé dans ce téléphone » s'affiche : le travail part dans le compte dès que la connexion revient.", "En Expert, la page libre a en plus « Précis » : position, taille et angle en chiffres."],
   problems: [
-    { q: "« Exetat et Redac.cg ont disparu de la page d'Epsilon Business. »", a: "C'est voulu : la page d'Epsilon Business est réservée aux entreprises. Les logiciels personnels sont dans Paramètres → « Exetat » et « Redac.cg », avec les mêmes travaux." },
-    { q: "« Dans mon entreprise, je ne vois pas le mode Débutant ni Redac.cg pour enfants. »", a: "C'est voulu : l'espace d'une entreprise garde la version pro. Pour le mode Débutant et les enfants : Paramètres → « Exetat » ou « Redac.cg ». Les affiches, présentations et cartes professionnelles sont, elles, aussi dans l'entreprise, sous le traitement de texte." },
+    { q: "« Exetat et Redac.cg ont disparu de la page d'Epsilon Business. »", a: "C'est voulu : la page d'Epsilon Business est réservée aux entreprises. Les logiciels personnels sont dans Paramètres → « Espace pour enfants » → « Exetat » et « Redac.cg », avec les mêmes travaux." },
+    { q: "« Dans mon entreprise, je ne vois pas le mode Débutant ni Redac.cg pour enfants. »", a: "C'est voulu : l'espace d'une entreprise garde la version pro. Pour le mode Débutant et les enfants : Paramètres → « Espace pour enfants » → « Exetat » ou « Redac.cg » (en bas : « Pour les parents et les grands »). Les affiches, présentations et cartes professionnelles sont, elles, aussi dans l'entreprise, sous le traitement de texte." },
     { q: "« Je ne trouve plus mes formules et mes onglets dans Exetat. »", a: "Vous êtes en Débutant. Toucher « Expert » en haut du tableau ou de l'accueil : tout revient, avec le même tableau." },
     { q: "« Je ne retrouve pas mon travail sur mon autre appareil. »", a: "Rouvrir Exetat ou Redac.cg avec la connexion sur le premier appareil : ce qui était gardé dans le téléphone part dans le compte. Il faut le même compte Epsilon sur les deux." },
     { q: "« Mon tableau d'entreprise n'est pas dans l'Exetat des Paramètres. »", a: "Normal : dans les Paramètres, ce sont les tableaux personnels. Les tableaux de l'entreprise restent dans l'espace de l'entreprise, onglet Exetat." },
@@ -62,7 +62,7 @@ export const REDAC_SHEETS = [{
   id: "redac-pro",
   icon: "🎯",
   title: "Redac.cg pro : présentations, affiches, cartes, badges et billets (comme PowerPoint et Publisher)",
-  who: "Tout le monde : Paramètres → « Redac.cg ». Dans une entreprise : onglet « Redac.cg », sous le traitement de texte. Gratuit",
+  who: "Tout le monde : Paramètres → « Espace pour enfants » → « Redac.cg ». Dans une entreprise : onglet « Redac.cg », sous le traitement de texte. Gratuit",
   intro:
     "Redac.cg fait les travaux de PowerPoint et de Publisher : 28 modèles professionnels prêts (projet de 12 pages, bilan, cours, rapport, dépliant, certificat, organigramme, calendrier, affiches, banderole, cartes de visite, badges, billets numérotés, publications). On touche un modèle, on change les mots et les photos. Tout se déplace avec le doigt. Le bouton « Ajouter » montre tout ce que l'on peut mettre, et « Chercher » trouve une fonction quand on écrit ce que l'on veut faire (« ombre », « logo », « numéro de page »).",
   steps: [
@@ -86,12 +86,34 @@ export const REDAC_SHEETS = [{
     { q: "« La vidéo ne se fabrique pas. »", a: "Laisser Epsilon ouvert à l'écran jusqu'à la fin. Sur certains vieux téléphones, ce n'est pas possible : le faire sur un ordinateur." },
   ],
 }, {
+  id: "espace-enfants",
+  icon: "🎶",
+  title: "Espace pour enfants et Chants d'enfance : cantiques entiers et airs de dessins animés",
+  who: "Les enfants, les parents, les écoles et les moniteurs, sur téléphone, tablette ou ordinateur. Gratuit",
+  intro:
+    "Chemin : Paramètres → « Espace pour enfants ». C'est le seul bouton : il remplace « Exetat » et « Redac.cg », qui étaient séparés dans les Paramètres. Dedans : « Redac.cg pour enfants » (exercices, coloriages, livres, clavier), « Exetat » (tableaux), « Chants d'enfance », et, en bas, « Pour les parents et les grands » : le Redac.cg des lettres, CV et affiches. Dans « Chants d'enfance », deux parties : « Dessins animés » et « Cantiques d'enfance ». Chaque cantique est entier : la mélodie dure jusqu'au dernier couplet, et les paroles avancent avec la musique.",
+  steps: [
+    { t: "Chanter un cantique en entier", d: "« Chants d'enfance » → « Cantiques d'enfance » → toucher le cantique. On entend d'abord la dernière ligne (l'introduction), puis tous les couplets à la suite, avec le refrain. La ligne à chanter est en jaune. Le téléphone joue l'air, c'est la famille qui chante." },
+    { t: "Apprendre un chant à un enfant", d: "« Lentement » ralentit la musique sans changer la hauteur. « Répéter » recommence le même couplet autant de fois qu'on veut ; retoucher « Répéter » pour continuer. Toucher une ligne des paroles : le chant repart de cette ligne." },
+    { t: "Les cantiques", d: "Grâce étonnante (6 couplets), Tiens l'immuable main de Dieu (4), À toi la gloire (3), Mon Dieu, plus près de toi (4), Sur toi je me repose (5), Douce assurance (3), À Dieu soit la gloire (3)." },
+    { t: "Dessins animés", d: "Chansons d'enfance avec paroles (Frère Jacques, Au clair de la lune, Sur le pont d'Avignon, Savez-vous planter les choux ?, Ah ! vous dirai-je, maman) et grands airs sans paroles que l'on entend dans beaucoup de dessins animés (Guillaume Tell, Le cancan, Le roi de la montagne, Le lac des cygnes, La lettre à Élise, L'hymne à la joie, La berceuse de Brahms)." },
+    { t: "Pause, volume, connexion", d: "Le gros bouton rond : pause et reprise. En bas : Doucement, Normal, Fort. L'écran reste allumé pendant le chant. Un appel ou un changement d'application met le chant en pause. Tout marche sans connexion." },
+    { t: "Pendant les exercices", d: "Là, ce sont des morceaux qui tournent en fond, pas les chants entiers : voir la fiche « Redac.cg pour enfants », « Travailler en musique »." },
+  ],
+  tips: ["Pour un groupe d'enfants, brancher une enceinte et mettre le téléphone sur « Fort ».", "Commencer par « Lentement » et « Répéter » sur le premier couplet, puis chanter le cantique entier."],
+  problems: [
+    { q: "« Je ne trouve plus Exetat ou Redac.cg dans les Paramètres. »", a: "Ils sont maintenant dans Paramètres → « Espace pour enfants », avec les mêmes travaux. Les lettres, CV et affiches : tout en bas, « Pour les parents et les grands »." },
+    { q: "« Le chant met du temps à commencer. »", a: "La première fois, le téléphone prépare la musique : quelques secondes, un peu plus sur un petit téléphone. Ensuite, le même chant part tout de suite." },
+    { q: "« Les paroles ne sont pas celles de mon église. »", a: "Quatre cantiques (Grâce étonnante, Tiens l'immuable main de Dieu, Douce assurance, À Dieu soit la gloire) ont des paroles françaises écrites pour Epsilon, d'après le texte d'origine : les traductions des recueils peuvent être protégées. Les autres ont leurs paroles d'origine." },
+    { q: "« Où sont les génériques des dessins animés de la télé ? »", a: "Ils appartiennent à leurs auteurs. Il faut une autorisation écrite pour les mettre dans Epsilon." },
+  ],
+}, {
   id: "redac-enfants",
   icon: "🧒",
   title: "Redac.cg pour enfants : exercices de maternelle, coloriages, bandes dessinées, livres, clavier",
   who: "Les enfants, les parents et les écoles, sur téléphone, tablette ou ordinateur. Gratuit",
   intro:
-    "Chemin : Paramètres → « Redac.cg » → carte bleue « Redac.cg pour enfants ». Trois grands boutons : « Mes exercices » (27 sortes : compter, entourer ce qui se ressemble, relier, ranger, calculer, tracer), « Je colorie » (avec le doigt) et « J'apprends à taper ». Plus bas : bandes dessinées, histoires, abécédaire, journal de classe. Partout, l'enfant a une gomme : il fait, gomme, recommence autant qu'il veut. L'école peut inscrire les prénoms de la classe et suivre les résultats.",
+    "Chemin : Paramètres → « Espace pour enfants » → « Redac.cg pour enfants ». Trois grands boutons : « Mes exercices » (27 sortes : compter, entourer ce qui se ressemble, relier, ranger, calculer, tracer), « Je colorie » (avec le doigt) et « J'apprends à taper ». Plus bas : bandes dessinées, histoires, abécédaire, journal de classe. Partout, l'enfant a une gomme : il fait, gomme, recommence autant qu'il veut. L'école peut inscrire les prénoms de la classe et suivre les résultats.",
   steps: [
     { t: "Faire un exercice", d: "« Mes exercices » → toucher son prénom → choisir l'âge : Petits (3-4 ans), Moyens (5 ans) ou Grands (6-7 ans) → toucher un exercice. Il y en a 6 à la suite, différents à chaque fois. Quand l'enfant a fini, il touche « Vérifier ». À la fin : 1 à 3 étoiles." },
     { t: "Répondre avec le doigt", d: "Entourer : faire le tour du dessin, ou le toucher. Relier : tirer un trait d'un point à l'autre, ou toucher l'un puis l'autre. Ranger : glisser le dessin dans la boîte. Colorier : choisir la couleur, puis toucher. Compter : toucher le nombre. Calculer : écrire avec les chiffres du bas. Tracer : repasser sur le trait gris." },
