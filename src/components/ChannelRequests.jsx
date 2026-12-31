@@ -1,4 +1,4 @@
-// Demandes de modification des chaînes (nom, description, logo, couverture) : le PDG d'Epsilon valide ou refuse (fichier SQL 193).
+// Demandes de modification des chaînes (nom, description, slogan, logos, couverture) : le PDG d'Epsilon valide ou refuse (fichiers SQL 193 et 232).
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import { useLoad } from "../lib/admin";
@@ -20,7 +20,7 @@ export default function ChannelRequests({ allowed, deny, act }) {
   if (!rows.length) return (
     <div className="mp-section" style={{ marginBottom: 12 }}>
       <strong style={{ fontSize: 15 }}>✏️ Demandes de modification</strong>
-      <span className="field-hint">Aucune demande en attente. Quand le responsable d'une chaîne demandera à changer le nom, la description, le logo ou la couverture, elle apparaîtra ici pour que vous l'acceptiez ou la refusiez.</span>
+      <span className="field-hint">Aucune demande en attente. Quand le responsable d'une chaîne demandera à changer le nom, la description, le slogan, un logo ou la couverture, elle apparaîtra ici pour que vous l'acceptiez ou la refusiez.</span>
     </div>
   );
 
@@ -43,7 +43,9 @@ export default function ChannelRequests({ allowed, deny, act }) {
           <strong style={{ fontSize: 14 }}>{r.cur_name} <span className="field-hint">· demandé le {dateOnly(r.created_at)}</span></strong>
           {r.new_name && <div>Nom : <s>{r.cur_name}</s> → <b>{r.new_name}</b></div>}
           {r.new_description != null && <div>Description : <s>{r.cur_description || "—"}</s> → <b>{r.new_description || "(vide)"}</b></div>}
+          {r.new_subtitle != null && <div>Slogan à l'écran : <s>{r.cur_subtitle || "—"}</s> → <b>{r.new_subtitle || "(vide)"}</b></div>}
           {r.new_logo && <div style={{ display: "flex", alignItems: "center", gap: 10 }}>Logo : <Pic url={r.cur_logo} round /> → <Pic url={r.new_logo} round /></div>}
+          {r.new_logo2 && <div style={{ display: "flex", alignItems: "center", gap: 10 }}>Second logo : {r.cur_logo2 ? <img src={r.cur_logo2} alt="" style={{ height: 50, maxWidth: 120, objectFit: "contain" }} /> : <span className="field-hint">aucun</span>} → <img src={r.new_logo2} alt="" style={{ height: 50, maxWidth: 120, objectFit: "contain" }} /></div>}
           {r.new_cover && <div style={{ display: "flex", alignItems: "center", gap: 10 }}>Couverture : <Pic url={r.cur_cover} /> → <Pic url={r.new_cover} /></div>}
           {r.motif && <span className="field-hint">Motif : {r.motif}</span>}
           <input placeholder="Raison (utile en cas de refus)" value={reason[r.id] || ""} maxLength={200} onChange={(e) => setReason({ ...reason, [r.id]: e.target.value })} autoComplete="off" />
