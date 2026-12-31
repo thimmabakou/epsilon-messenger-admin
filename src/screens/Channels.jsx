@@ -112,6 +112,7 @@ export default function Channels() {
       };
       if (logo) patch.logo_url = await uploadMusicFile(logo, "tv-logos");
       if (cover) patch.cover_url = await uploadMusicFile(cover, "tv-logos");
+      if (e.logo2) patch.logo2_url = await uploadMusicFile(e.logo2, "tv-logos"); else if (e.noLogo2 && c.logo2_url) patch.logo2_url = null; // second logo à l'écran (fichier SQL 232)
       await q(supabase.from("tv_channels").update(patch).eq("id", c.id));
       setChEdit(null);
     }, "✏️ Chaîne modifiée."));
@@ -295,7 +296,7 @@ export default function Channels() {
                 const list = await q(supabase.from("tv_payments").select("*").eq("channel_id", c.id).order("created_at"));
                 await printContract(c, list, { plans: PLANS, pricePerMinute: PRICE_PER_MINUTE, studioPrice: STUDIO_PRICE, storagePriceGb: STORAGE_PRICE_GB });
               })}>📄 Contrat d'abonnement</button>
-              <button className="action-button neutral" onClick={() => (allowed ? setChEdit(chEdit?.c.id === c.id ? null : { c, name: c.name || "", description: c.description || "", logo: null, cover: null, logoUrl: null,
+              <button className="action-button neutral" onClick={() => (allowed ? setChEdit(chEdit?.c.id === c.id ? null : { c, name: c.name || "", description: c.description || "", logo: null, cover: null, logoUrl: null, logo2: null, noLogo2: false,
                 nameCols: colsFromSegs(c.name_segs, c.name || ""), subtitle: c.subtitle || "", subCols: colsFromSegs(c.sub_segs, c.subtitle || ""),
                 brushN: "#0B8F5A", brushS: "#0B8F5A", zoomOn: c.logo_zoom != null || c.logo_x != null, zoom: c.logo_zoom ?? 1, x: c.logo_x ?? 0, y: c.logo_y ?? 0,
                 bugOn: c.bug_size != null || c.bug_zoom != null, bugSize: c.bug_size ?? 36, bugZoom: c.bug_zoom ?? 1, bugX: c.bug_x ?? 0, bugY: c.bug_y ?? 0 }) : deny("PDG"))}>✏️ Modifier la chaîne</button>
@@ -319,8 +320,16 @@ export default function Channels() {
                 <strong style={{ fontSize: 13, marginTop: 6 }}>Couleurs du nom</strong>
                 <span className="field-hint">Choisissez une couleur, puis touchez les lettres à colorier.</span>
                 <PaintText text={chEdit.name.trim()} cols={resizeCols(chEdit.name.trim(), chEdit.nameCols)} setCols={(v) => setChEdit({ ...chEdit, nameCols: v })} brush={chEdit.brushN} setBrush={(v) => setChEdit({ ...chEdit, brushN: v })} />
-                <strong style={{ fontSize: 13, marginTop: 6 }}>Texte sous le nom</strong>
-                <span className="field-hint">Exemple : « Congo Marché Dominial — Canal Moderne de Diffusion ». Laissez vide pour ne rien afficher.</span>
+                <strong style={{ fontSize: 13, marginTop: 6 }}>Second logo à l'écran</strong>
+                <span className="field-hint">Facultatif. La chaîne choisit ensuite sa place et sa taille dans « 🎨 Habillage et bandeaux ».</span>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  {c.logo2_url && !chEdit.logo2 && !chEdit.noLogo2 && <img src={c.logo2_url} alt="" style={{ height: 40, maxWidth: 110, objectFit: "contain" }} />}
+                  <label className="action-button neutral" style={{ cursor: "pointer" }}>🖼️ {chEdit.logo2 ? chEdit.logo2.name : c.logo2_url ? "Changer le second logo" : "Ajouter un second logo"}
+                    <input type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { const f = e.target.files?.[0] || null; setChEdit({ ...chEdit, logo2: f, noLogo2: false }); e.target.value = ""; }} /></label>
+                  {(c.logo2_url || chEdit.logo2) && !chEdit.noLogo2 && <button className="action-button neutral" onClick={() => setChEdit({ ...chEdit, logo2: null, noLogo2: true })}>Retirer</button>}
+                </div>
+                <strong style={{ fontSize: 13, marginTop: 6 }}>Texte sous le nom (slogan)</strong>
+                <span className="field-hint">C'est aussi le slogan affiché à l'écran sous le nom de la chaîne. Exemple : « Congo Marché Dominial — Canal Moderne de Diffusion ». Laissez vide pour ne rien afficher.</span>
                 <input placeholder="Texte sous le nom" value={chEdit.subtitle} maxLength={90} onChange={(e) => setChEdit({ ...chEdit, subtitle: e.target.value, subCols: resizeCols(e.target.value, chEdit.subCols) })} autoComplete="off" />
                 {chEdit.subtitle.trim() && <PaintText text={chEdit.subtitle.trim()} cols={resizeCols(chEdit.subtitle.trim(), chEdit.subCols)} setCols={(v) => setChEdit({ ...chEdit, subCols: v })} brush={chEdit.brushS} setBrush={(v) => setChEdit({ ...chEdit, brushS: v })} />}
                 <strong style={{ fontSize: 13, marginTop: 6 }}>Taille du logo (zoom)</strong>
